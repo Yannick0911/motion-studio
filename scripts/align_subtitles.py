@@ -15,6 +15,7 @@ import difflib
 import json
 import re
 import sys
+import unicodedata
 from pathlib import Path
 from typing import Any
 
@@ -23,8 +24,18 @@ def tokenize_script(text: str) -> list[str]:
     return [tok for tok in re.split(r"\s+", text.strip()) if tok]
 
 
+_APOSTROPHES = str.maketrans({"\u2019": "'", "\u2018": "'", "\u02bc": "'", "\u2032": "'"})
+
+
 def normalize_word(word: str) -> str:
-    return re.sub(r"[^\wàâäéèêëïîôùûüç'-]", "", word.lower())
+    """Case/punctuation/apostrophe-insensitive key used only for matching."""
+    text = unicodedata.normalize("NFC", word).translate(_APOSTROPHES).lower()
+    return re.sub(r"[^\w'-]", "", text)
+
+
+def words_to_review(captions: list[dict[str, Any]]) -> list[str]:
+    """Words whose timing was interpolated (confidence 0): check them in the Studio."""
+    return [c["text"].strip() for c in captions if c["confidence"] == 0]
 
 
 def align_script_to_whisper(
@@ -95,7 +106,7 @@ def align_script_to_whisper(
                         "word": s_word,
                         "start": seg_start + idx * step,
                         "end": seg_start + (idx + 1) * step,
-                        "confidence": 0.85,
+                        "confidence": 0.0,  # interpolated: no acoustic evidence
                     }
                 )
 
@@ -160,7 +171,7 @@ def main() -> int:
         "--model",
         type=str,
         default="small",
-        help="Modele faster-whisper (tiny, base, small, medium, large-v3). Defaut: small",
+        help="Modele faster-whisper (tiny, base, small, medium, large-v3, large-v3-turbo). Defaut: small",
     )
     parser.add_argument(
         "--language",
@@ -225,6 +236,7 @@ def main() -> int:
             "language": info.language,
             "durationSec": round(float(info.duration), 3),
             "wordCount": len(captions),
+            "needsReview": words_to_review(captions),
         },
         "captions": captions,
     }
@@ -237,6 +249,9 @@ def main() -> int:
         json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8"
     )
     print(f"[OK] {len(captions)} mots alignes -> {args.output}")
+    review = words_to_review(captions)
+    if review:
+        print(f"[A VERIFIER] {len(review)} mots interpoles (timing sans preuve audio): {', '.join(review)}")
     return 0
 
 
