@@ -1,4 +1,4 @@
-# PROJECT_STATUS.md — Radiographie Motion Studio
+# PROJECT_STATUS.md - Radiographie Motion Studio
 
 **Date de mise à jour** : 2026-12-05
 **Répertoire racine** : `/home/sycy0911/dev/motion-studio`
@@ -53,4 +53,4 @@ npm run master -- out/video.mp4
 - **Captures réelles** : Déposer tes screenshots Ubuntu / IDE dans `public/templates/`.
 - **Inspirations** : Déposer des vidéos courtes dans `inspirations/` (ou les télécharger via `yt-dlp`) pour `reanimate`.
 - **Clés API (optionnel)** : Créer un `.env` local (déjà ignoré par Git) uniquement si tu branches ElevenLabs, HuggingFace, Runway ou Freesound.
-- **Vigilance Disque** : Partition `/` à ~91 % (~5 Go libres) — surveiller l'espace avant de gros rendus ou d'installer de lourds modèles locaux.
+- **Vigilance Disque** : Partition `/` à ~91 % (~5 Go libres) - surveiller l'espace avant de gros rendus ou d'installer de lourds modèles locaux.

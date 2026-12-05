@@ -3,7 +3,7 @@ name: motion-studio
 description: Master workflow, architecture, visual/motion rules, and audio/video production commands for the Motion Studio vertical 9:16 60fps pipeline (/home/sycy0911/dev/motion-studio). Read this first before planning, coding, aligning audio, previewing, or rendering any video in Motion Studio.
 ---
 
-# Motion Studio — Master Production Skill
+# Motion Studio - Master Production Skill
 
 You are working in **`/home/sycy0911/dev/motion-studio`**, an AI-automated **9:16 vertical short-form video pipeline** (`1080×1920`, `60 fps`) designed for TikTok, Instagram Reels, and YouTube Shorts (tech, dev, code demos, Nouchi storytelling, and punchy motion design).
 
@@ -15,7 +15,7 @@ Every model and agent working in this repository **must** follow these rules, pa
 
 1. **Canvas & Safe Zone**:
    - Format: `1080 × 1920 px` (`9:16`), **`60 fps` strict** (`src/Root.tsx`).
-   - Centered Safe Zone: `900 × 1500 px` (`SAFE_ZONE` in `src/utils/motion.ts` — `marginX: 90px`, `marginY: 210px`). Keep all critical text, captions, and UI out of the top 14% and bottom 20% social platform overlays.
+   - Centered Safe Zone: `900 × 1500 px` (`SAFE_ZONE` in `src/utils/motion.ts` - `marginX: 90px`, `marginY: 210px`). Keep all critical text, captions, and UI out of the top 14% and bottom 20% social platform overlays.
 2. **Dark Mode & Neon Identity** (`src/styles/index.css`):
    - Background: `#0D1117` | Surface: `#161B22` | Border: `#30363D`
    - Neon Accents: Cyan `#00F0FF` | Green `#39FF14` | Magenta `#FF2E97` | Amber `#FFB800`
@@ -55,7 +55,7 @@ Every model and agent working in this repository **must** follow these rules, pa
 
 ## 3. Standard Production Workflow (Step-by-Step)
 
-### Step 0 — Storyboard Before Coding (Mandatory)
+### Step 0 - Storyboard Before Coding (Mandatory)
 - **Never** generate a full 30–60s video blindly in one shot.
 - First propose a **scene-by-scene storyboard** with:
   - Target duration & frame ranges (60 fps) synced to `voice.wav` / `subtitles.json`
@@ -63,14 +63,14 @@ Every model and agent working in this repository **must** follow these rules, pa
   - Audio cues (`@remotion/sfx` whooshes/clicks + `public/sounds/memes/` punchlines)
 - Wait for user sign-off on the storyboard before writing composition code (unless the user explicitly asks to skip confirmation).
 
-### Step 1 — Voice-Over Preparation
+### Step 1 - Voice-Over Preparation
 Clean, high-pass (`80 Hz`), compress, and normalize raw voice recordings to `-16 LUFS` (`48 kHz` mono WAV):
 ```bash
 npm run prep-voice -- /path/to/raw_voice.m4a
 # Outputs: public/inputs/voice.wav
 ```
 
-### Step 2 — Forced Subtitle & Beat Alignment
+### Step 2 - Forced Subtitle & Beat Alignment
 Always run Python scripts via `scripts/.venv/bin/python` (never system `python3`):
 ```bash
 npm run align -- \
@@ -82,12 +82,12 @@ npm run align -- \
 - Uses `faster-whisper` (`int8` CPU) + `difflib.SequenceMatcher` forced alignment against `script.txt` so Nouchi slang and technical terms are preserved verbatim.
 - Outputs `@remotion/captions`-compatible JSON ready for `<KineticCaptions />`.
 
-### Step 3 — Build Composition & Sound Design
+### Step 3 - Build Composition & Sound Design
 - Use `<TransitionSeries>` (`@remotion/transitions`) for scene cuts.
 - Use `@remotion/sfx` (`whoosh`, `whip`, `mouseClick`, `switch`, etc.) for built-in CC0 UI/transition SFX, plus `public/sounds/sfx/` and `public/sounds/memes/`.
 - Use `isBeatFrame()` from `src/utils/motion.ts` when syncing visual hits to `beats` metadata.
 
-### Step 4 — Preview & Fast Verification
+### Step 4 - Preview & Fast Verification
 - **Remotion Studio** runs strictly on port **`3018`** (registered in `~/dev/PORTS.md`):
   ```bash
   npm run studio
@@ -98,7 +98,7 @@ npm run align -- \
   ```
 - Inspect slow frames if needed with `npx remotion log=verbose render MainVertical out/video.mp4`.
 
-### Step 5 — Final Render & Social Mastering
+### Step 5 - Final Render & Social Mastering
 ```bash
 npm run render
 npm run master -- out/video.mp4

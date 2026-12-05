@@ -1,4 +1,4 @@
-# MOTION_DESIGN.md — Charte Technique Motion Studio
+# MOTION_DESIGN.md - Charte Technique Motion Studio
 
 ## 1. Canvas & Cadence
 - **Format** : Vertical 9:16 (`1080 × 1920 px`)

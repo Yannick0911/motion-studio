@@ -1,4 +1,4 @@
-# Règles Agentiques — Motion Studio
+# Règles Agentiques - Motion Studio
 
 1. **Canvas 9:16 60 fps** : Toutes les compositions Remotion doivent cibler `1080x1920` à `60 fps` avec le contenu clé dans la safe zone `900x1500` centrée.
 2. **Physique Déterministe** : Utiliser exclusivement `spring()`, `interpolate()`, `@remotion/transitions` (`<TransitionSeries>`), et `@remotion/noise` pilotés par `useCurrentFrame()`. Ne jamais utiliser de transitions CSS (`transition-*`), d'animations CSS (`animate-*`) ou de timers JS.
