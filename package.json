@@ -20,6 +20,7 @@
     "clean": "rm -rf out build .remotion",
     "verify": "npm run typecheck && npm run lint && npm run check:rules && npm run test && npm run render:still",
     "versions": "remotion versions",
+    "voice:planaire": "./scripts/.venv/bin/python scripts/voice_planaire_v2.py",
     "demo:assets": "./scripts/.venv/bin/python scripts/synth_demo_audio.py",
     "render:planaire": "remotion render src/index.ts Planaire out/planaire.mp4"
   },
