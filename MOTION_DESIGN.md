@@ -20,6 +20,9 @@ Une vidéo de 1080 px s'affiche à ~0,36 pt par pixel de canvas. Minimum imposé
 - **Zéro emoji Unicode** dans `src/` : `lucide-react`, SVG, `@remotion/shapes`, `@remotion/paths`.
 - Coloration syntaxique : `shiki` allégé (moteur regex JS, 4 langages) dans `MockWorkspace`, avec `useDelayRender()`.
 
+### Style v2 (texte cinétique)
+Issu de `docs/inspiration-analysis.md` : fond quasi noir à grille discrète, un mot clé blanc par idée (`TYPE.keyword`, police `FONT.keyword`), annotations et cercles tracés à la main avec l'unique accent `COLORS.accent`, transitions en whip (`EASE.whip`, `DUR_MS.whip`). Composants : `src/compositions/planaire-v2/parts.tsx`. Les valeurs restent dans `tokens.ts`.
+
 ## 4. Règles d'animation
 - Tout dérive de `useCurrentFrame()` via `spring()`, `interpolate()`, `@remotion/noise` ou `random("seed")`.
 - Interdits (vérifiés par ESLint et `check_rules.sh`) : `transition-*`, `animate-*`, `@keyframes`, `setTimeout`, `setInterval`, `requestAnimationFrame`, `Math.random`.
@@ -33,8 +36,10 @@ Une vidéo de 1080 px s'affiche à ~0,36 pt par pixel de canvas. Minimum imposé
 ## 5. Audio, sous-titres, mastering
 - **Voix-off** : `npm run prep-voice -- <brut>` → débruitage **DeepFilterNet** (binaire `tools/bin/deep-filter`, installé par `scripts/install_deepfilter.sh`, sans PyTorch ; repli `afftdn` ; `DENOISE=none|afftdn|deepfilter`), passe-haut 80 Hz, de-esser, compression douce, **loudnorm 2 passes à -16 LUFS**, WAV 48 kHz mono.
 - **Alignement** : `npm run align -- --audio ... --script ... --output ...` (faster-whisper + difflib sur le script). Les mots interpolés ont `confidence: 0` et sont listés dans `meta.needsReview` : à vérifier dans le Studio. `--model large-v3-turbo` pour tester un modèle plus précis.
+- **Voix de synthèse (v2)** : `npm run voice:planaire` (Piper, un clip par scène, créneaux alignés sur les images, `timing.json` versionné). Les mots clés se calent sur la voix avec `findWordFrame()` via `CUE` dans `src/compositions/planaire-v2/script.ts`.
 - **Sans voix-off** : `captionsFromLines()` fabrique les sous-titres depuis des lignes minutées (démo Planaire).
 - **Sous-titres** : `KineticCaptions` se cale sur `SAFE_ZONE` (jamais sur le canvas). Chaque mot doit avoir un espace initial (sauf le tout premier) sinon il est soudé au précédent.
+- **Crêtes** : `scripts/synth_demo_audio.py` limite chaque fichier synthétisé à la source, pour que le master reste sous la cible de crête vraie.
 - **Musique** : `AudioMix` + `duckingVolume()` baisse la musique pendant la parole (déterministe, testé).
 - **Rendu** : `remotion.config.ts` encode **une seule fois** en H.264 (JPEG 95, CRF 15, preset slow, bt709). `npm run master` ne retraite que l'audio (loudnorm 2 passes à -14 LUFS, AAC 192k) et **copie la vidéo**.
 

@@ -21,11 +21,12 @@ Les valeurs (couleurs, safe zone, tailles, springs) sont dans **`src/design/toke
 | Chemin | Rôle |
 |---|---|
 | `src/design/tokens.ts`, `fonts.ts` | Source de vérité visuelle, polices |
-| `src/Root.tsx` | Compositions : `MainVertical` (gabarit tech/voix-off), `Planaire` (démo sans voix) |
+| `src/Root.tsx` | Compositions : `MainVertical` (gabarit tech/voix-off), `Planaire` (démo sans voix), `PlanaireV2` (voix de synthèse, texte cinétique) |
 | `src/components/` | `KineticCaptions`, `MockWorkspace`, `AudioMix`, `SafeZoneOverlay` |
 | `src/compositions/planaire/` | Exemple complet : `script.ts` (durées, sous-titres, SFX), `Planarian.tsx`, scènes |
+| `src/compositions/planaire-v2/` | v2 : `script.ts` (cues calés sur la voix), `timing.json` (généré), `parts.tsx` (mot clé, annotation, cercle), `timing.ts` (logique pure testée), scènes |
 | `src/utils/` | `motion.ts` (springs, beats, stagger), `audio.ts` (ducking), `timeline.ts`, `planarian.ts` + tests `*.test.ts` |
-| `scripts/` | `prep_voice.sh`, `align_subtitles.py`, `master_export.sh`, `qa_stills.sh`, `check_rules.sh`, `synth_demo_audio.py`, `install_deepfilter.sh` |
+| `scripts/` | `prep_voice.sh`, `align_subtitles.py`, `master_export.sh`, `qa_stills.sh`, `check_rules.sh`, `synth_demo_audio.py`, `install_deepfilter.sh`, `voice_planaire_v2.py` (Piper), `planaire_v2_narration.txt` |
 | `public/inputs/` (ignoré) | `voice.wav`, `script.txt`, `subtitles.json` |
 | `public/sounds/` | SFX/memes perso ; `generated/` (ignoré) = audio de démo |
 
@@ -38,6 +39,7 @@ Ne jamais générer une vidéo de 30 à 60 s d'un bloc. Proposer d'abord un stor
 
 ### Étape 2 - Alignement
 `npm run align -- --audio public/inputs/voice.wav --script public/inputs/script.txt --output public/inputs/subtitles.json [--music piste.mp3]`. Vérifier les mots de `meta.needsReview`.
+Voix de synthèse : `npm run voice:planaire` (voir `scripts/voice_planaire_v2.py`).
 Sans voix-off : `captionsFromLines()` (voir `src/compositions/planaire/script.ts`).
 
 ### Étape 3 - Composition

@@ -23,6 +23,16 @@ npm run render -- Planaire out/planaire.mp4
 npm run master -- out/planaire.mp4
 ```
 
+### Planaire v2 (voix-off de synthèse, 7 scènes)
+```bash
+uv pip install --python scripts/.venv/bin/python -r scripts/requirements-voice.txt   # Piper (optionnel, outil de génération)
+# modèle fr_FR-siwis-medium (.onnx et .onnx.json, CC BY 4.0) à placer dans tools/piper/, voir scripts/voice_planaire_v2.py
+npm run voice:planaire      # voix + alignement + src/compositions/planaire-v2/timing.json
+npm run demo:assets         # musique et SFX (crête limitée à la source)
+npm run render -- PlanaireV2 out/planaire_v2.mp4 && npm run master -- out/planaire_v2.mp4
+```
+La durée de la vidéo suit les créneaux de voix de `timing.json`. Pour utiliser ta propre voix : dépose un enregistrement par ligne de `scripts/planaire_v2_narration.txt` dans `tools/piper/scene_<n>.wav` puis `npm run voice:planaire -- --skip-tts`.
+
 Python (alignement, audio) : `uv venv scripts/.venv && uv pip install --python scripts/.venv/bin/python -r scripts/requirements.txt -r scripts/requirements-dev.txt`.
 Débruitage : `./scripts/install_deepfilter.sh`.
 
@@ -31,7 +41,7 @@ Débruitage : `./scripts/install_deepfilter.sh`.
 `npm run qa:stills -- <Composition>` produit une planche de contrôle avec l'overlay de safe zone.
 
 ## Documentation
-`MOTION_DESIGN.md` (charte) · `.agents/skills/motion-studio/SKILL.md` (workflow agents) · `src/design/tokens.ts` (valeurs).
+`MOTION_DESIGN.md` (charte) · `docs/inspiration-analysis.md` et `docs/storyboard-planaire-v2.md` (style et storyboard v2) · `.agents/skills/motion-studio/SKILL.md` (workflow agents) · `src/design/tokens.ts` (valeurs).
 
 ## Auteur
 Built by **Yannick Sica** | Full-Stack Engineer & AI-Native Solo Builder (Abidjan, Côte d'Ivoire).
