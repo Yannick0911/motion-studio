@@ -33,3 +33,11 @@ export function framesSinceLastBeat(frame: number, fps: number, beatTimestampsSe
 export function stagger(index: number, stepFrames: number, startFrames = 0): number {
   return startFrames + index * stepFrames;
 }
+
+/** 1 on a beat, decaying linearly to 0 after `decayMs` (0 before the first beat). Use it to drive glow/scale hits. */
+export function beatPulse(frame: number, fps: number, beatTimestampsSec: number[], decayMs = 300): number {
+  const since = framesSinceLastBeat(frame, fps, beatTimestampsSec);
+  if (!Number.isFinite(since)) return 0;
+  const decayFrames = (decayMs / 1000) * fps;
+  return Math.max(0, 1 - since / decayFrames);
+}

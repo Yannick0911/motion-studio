@@ -19,7 +19,9 @@
     "qa:stills": "./scripts/qa_stills.sh",
     "clean": "rm -rf out build .remotion",
     "verify": "npm run typecheck && npm run lint && npm run check:rules && npm run test && npm run render:still",
-    "versions": "remotion versions"
+    "versions": "remotion versions",
+    "demo:assets": "./scripts/.venv/bin/python scripts/synth_demo_audio.py",
+    "render:planaire": "remotion render src/index.ts Planaire out/planaire.mp4"
   },
   "dependencies": {
     "@remotion/captions": "4.0.548",

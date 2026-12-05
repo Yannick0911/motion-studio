@@ -57,3 +57,11 @@ describe("COLORS", () => {
     expect(COLORS.cyan).toBe("#00F0FF");
   });
 });
+
+import { rgba } from "./tokens";
+describe("rgba", () => {
+  it("converts #RRGGBB + alpha to an rgba() string", () => {
+    expect(rgba("#00F0FF", 0.5)).toBe("rgba(0, 240, 255, 0.5)");
+    expect(rgba(COLORS.bg, 1)).toBe("rgba(13, 17, 23, 1)");
+  });
+});

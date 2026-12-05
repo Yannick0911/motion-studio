@@ -28,3 +28,17 @@ describe("stagger", () => {
     expect(stagger(2, 5, 10)).toBe(20);
   });
 });
+
+import { beatPulse } from "./motion";
+describe("beatPulse", () => {
+  const beats = [1, 2];
+  it("is 1 on a beat and decays to 0 after decayMs", () => {
+    expect(beatPulse(30, 30, beats, 300)).toBeCloseTo(1);
+    expect(beatPulse(34, 30, beats, 300)).toBeCloseTo(1 - 4 / 9, 2); // 300ms = 9 frames
+    expect(beatPulse(45, 30, beats, 300)).toBe(0);
+  });
+  it("is 0 before the first beat and without beats", () => {
+    expect(beatPulse(10, 30, beats, 300)).toBe(0);
+    expect(beatPulse(10, 30, [], 300)).toBe(0);
+  });
+});

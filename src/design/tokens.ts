@@ -75,3 +75,9 @@ export const DUR_MS = { xs: 100, s: 200, m: 300, l: 500, xl: 800 } as const;
 export function framesFor(ms: number, fps: number = VIDEO.fps): number {
   return Math.max(1, Math.round((ms / 1000) * fps));
 }
+
+/** "#RRGGBB" + alpha -> "rgba(r, g, b, a)". */
+export function rgba(hex: string, alpha: number): string {
+  const n = parseInt(hex.replace("#", ""), 16);
+  return `rgba(${(n >> 16) & 255}, ${(n >> 8) & 255}, ${n & 255}, ${alpha})`;
+}
