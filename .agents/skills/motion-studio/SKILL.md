@@ -24,9 +24,9 @@ Les valeurs (couleurs, safe zone, tailles, springs) sont dans **`src/design/toke
 | `src/Root.tsx` | Compositions : `MainVertical` (gabarit tech/voix-off), `Planaire` (démo sans voix), `PlanaireV2` (voix de synthèse, texte cinétique) |
 | `src/components/` | `KineticCaptions`, `MockWorkspace`, `AudioMix`, `SafeZoneOverlay` |
 | `src/compositions/planaire/` | Exemple complet : `script.ts` (durées, sous-titres, SFX), `Planarian.tsx`, scènes |
-| `src/compositions/planaire-v2/` | v2 : `script.ts` (cues calés sur la voix), `timing.json` (généré), `parts.tsx` (mot clé, annotation, cercle), `timing.ts` (logique pure testée), scènes |
+| `src/compositions/planaire-v2/` | v2 : `script.ts` (plans et cues calés sur la voix), `timing.json` (généré), `fx.tsx` (entrées et sorties à flou de mouvement, texte tapé, annotations, détourages), `shots-a/b/c.tsx` (24 plans), `parts.tsx` (fond, cercle), `timing.ts` (logique pure testée) |
 | `src/utils/` | `motion.ts` (springs, beats, stagger), `audio.ts` (ducking), `timeline.ts`, `planarian.ts` + tests `*.test.ts` |
-| `scripts/` | `prep_voice.sh`, `align_subtitles.py`, `master_export.sh`, `qa_stills.sh`, `check_rules.sh`, `synth_demo_audio.py`, `install_deepfilter.sh`, `voice_planaire_v2.py` (Piper), `planaire_v2_narration.txt` |
+| `scripts/` | `prep_voice.sh`, `align_subtitles.py`, `master_export.sh`, `qa_stills.sh`, `check_rules.sh`, `synth_demo_audio.py`, `install_deepfilter.sh`, `voice_planaire_v2.py` (Piper), `planaire_v2_narration.txt`, `fetch_planaire_assets.py` (images libres + crédits) |
 | `public/inputs/` (ignoré) | `voice.wav`, `script.txt`, `subtitles.json` |
 | `public/sounds/` | SFX/memes perso ; `generated/` (ignoré) = audio de démo |
 
