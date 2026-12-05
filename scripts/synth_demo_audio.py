@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """
 Synthesizes the ORIGINAL music bed and sound effects of the Planaire demo (numpy only, deterministic).
-Output (git-ignored): public/sounds/generated/{planaire_music,whoosh,slice,pop,ding,sparkle}.wav
+Output (git-ignored): public/sounds/generated/{planaire_music,planaire_v2_music,whoosh,slice,pop,ding,sparkle}.wav
 Usage: npm run demo:assets
 """
 from __future__ import annotations
 
+import sys
 import wave
 from pathlib import Path
 
@@ -20,7 +21,13 @@ OUT = Path(__file__).resolve().parents[1] / "public" / "sounds" / "generated"
 rng = np.random.default_rng(7)
 
 
+PEAK_CEILING = 10 ** (-3 / 20)  # every file peaks at or below -3 dBFS, so the master stays under -1 dBTP
+
+
 def write_wav(path: Path, x: np.ndarray) -> None:
+    peak = float(np.abs(x).max())
+    if peak > PEAK_CEILING:
+        x = x * (PEAK_CEILING / peak)
     x = np.clip(x, -1.0, 1.0)
     pcm = (x * 32767).astype("<i2")
     with wave.open(str(path), "wb") as w:
@@ -211,8 +218,11 @@ def sparkle_fx() -> np.ndarray:
 
 
 def main() -> None:
+    global DURATION
     OUT.mkdir(parents=True, exist_ok=True)
     write_wav(OUT / "planaire_music.wav", music())
+    DURATION = float(sys.argv[sys.argv.index("--v2-duration") + 1]) if "--v2-duration" in sys.argv else 41.6
+    write_wav(OUT / "planaire_v2_music.wav", music())
     for name, fx in [("whoosh", whoosh()), ("slice", slice_fx()), ("pop", pop_fx()), ("ding", ding_fx()), ("sparkle", sparkle_fx())]:
         write_wav(OUT / f"{name}.wav", fx)
     print(f"[OK] audio assets -> {OUT}")

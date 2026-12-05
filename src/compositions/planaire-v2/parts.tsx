@@ -84,7 +84,7 @@ export const Keyword: React.FC<{ text: string; from: number; to?: number; x?: nu
 };
 
 /** Full safe-zone SVG layer for lines and circles. */
-const Layer: React.FC<{ children: React.ReactNode }> = ({ children }) => (
+export const Layer: React.FC<{ children: React.ReactNode }> = ({ children }) => (
   <svg width={SAFE_ZONE.width} height={SAFE_ZONE.height} style={{ position: "absolute", left: 0, top: 0, overflow: "visible", pointerEvents: "none" }}>
     {children}
   </svg>

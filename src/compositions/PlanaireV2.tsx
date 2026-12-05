@@ -7,13 +7,19 @@ import { SafeZoneOverlay } from "../components/SafeZoneOverlay";
 import { EASE } from "../design/tokens";
 import type { CommonProps } from "../types";
 import { GridBackground } from "./planaire-v2/parts";
+import { SceneAnatomy } from "./planaire-v2/SceneAnatomy";
 import { SceneHook } from "./planaire-v2/SceneHook";
+import { SceneNeoblasts } from "./planaire-v2/SceneNeoblasts";
+import { SceneObstacle } from "./planaire-v2/SceneObstacle";
+import { SceneOutro } from "./planaire-v2/SceneOutro";
+import { ScenePortrait } from "./planaire-v2/ScenePortrait";
+import { SceneRegen } from "./planaire-v2/SceneRegen";
 import { CAPTIONS, MUSIC_SRC, OVERLAP, SCENE_FRAMES, SFX_CUES, VOICE_SRC } from "./planaire-v2/script";
 
 export type PlanaireV2Props = CommonProps & { withAudio?: boolean };
 export const planaireV2Defaults: PlanaireV2Props = { showSafeZone: false, withAudio: true };
 
-const SCENES: React.FC[] = [SceneHook];
+const SCENES: React.FC[] = [SceneHook, ScenePortrait, SceneRegen, SceneObstacle, SceneNeoblasts, SceneAnatomy, SceneOutro];
 
 /** "La planaire" v2: 7 voice-synced scenes joined by whip slides (see docs/storyboard-planaire-v2.md). */
 export const PlanaireV2: React.FC<PlanaireV2Props> = ({ showSafeZone, withAudio = true }) => {
