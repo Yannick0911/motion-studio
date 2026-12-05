@@ -46,6 +46,8 @@ export const COLORS = {
   amber: "#FFB800",
   /** Single text accent of the v2 style (annotations, hand-drawn circles). */
   accent: "#D32429",
+  /** Off-white of the reference keywords and formulas (v2). */
+  ink: "#EAEAE9",
 } as const;
 
 /** Canvas px. A 1080px canvas shows at ~0.36pt/px on a phone: never go below these. */
@@ -55,6 +57,8 @@ export const TYPE = {
   keyword: 108,
   /** v2 red annotation, about 3.3 % of the canvas height. */
   annotation: 64,
+  /** v2 formula or big number, about 7 % of the canvas height. */
+  formula: 134,
   title: 72,
   caption: 68,
   body: 44,
@@ -75,6 +79,20 @@ export const EASE = {
   anticipate: Easing.bezier(0.36, 0, 0.66, -0.56),
   /** Whip easing: abrupt start, soft landing. */
   whip: Easing.bezier(0.7, 0, 0.2, 1),
+} as const;
+
+/**
+ * v2 motion, measured frame by frame on the inspiration (docs/inspiration-analysis.md section 10).
+ * enter: cut-out arriving with motion blur; exit: whip out; draw: hand circle or line; typeCps: typed text.
+ */
+export const MOTION = {
+  enterMs: 300,
+  exitMs: 170,
+  drawMs: 240,
+  typeCps: 24,
+  pushInPerSec: 0.04,
+  /** Directional blur (px) per px of movement in one frame. */
+  blurPerPx: 0.3,
 } as const;
 
 /** Standard durations, fps independent. */

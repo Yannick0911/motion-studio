@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COLORS, DUR_MS, EASE, SAFE_ZONE, TYPE, VIDEO, framesFor, safeZoneStyle } from "./tokens";
+import { COLORS, DUR_MS, EASE, MOTION, SAFE_ZONE, TYPE, VIDEO, framesFor, safeZoneStyle } from "./tokens";
 
 describe("VIDEO", () => {
   it("is 1080x1920 at 30 fps", () => {
@@ -76,5 +76,33 @@ describe("rgba", () => {
   it("converts #RRGGBB + alpha to an rgba() string", () => {
     expect(rgba("#00F0FF", 0.5)).toBe("rgba(0, 240, 255, 0.5)");
     expect(rgba(COLORS.bg, 1)).toBe("rgba(5, 7, 10, 1)");
+  });
+});
+
+describe("MOTION (measured frame by frame on the inspiration, docs/inspiration-analysis.md section 10)", () => {
+  it("enters a subject in 8 to 12 frames and leaves in 3 to 6 frames", () => {
+    expect(framesFor(MOTION.enterMs)).toBeGreaterThanOrEqual(8);
+    expect(framesFor(MOTION.enterMs)).toBeLessThanOrEqual(12);
+    expect(framesFor(MOTION.exitMs)).toBeGreaterThanOrEqual(3);
+    expect(framesFor(MOTION.exitMs)).toBeLessThanOrEqual(6);
+  });
+  it("draws a hand circle in about 7 frames and types 20 to 30 characters per second", () => {
+    expect(framesFor(MOTION.drawMs)).toBe(7);
+    expect(MOTION.typeCps).toBeGreaterThanOrEqual(20);
+    expect(MOTION.typeCps).toBeLessThanOrEqual(30);
+  });
+  it("keeps a slow push-in below 6 % per second", () => {
+    expect(MOTION.pushInPerSec).toBeGreaterThan(0);
+    expect(MOTION.pushInPerSec).toBeLessThan(0.06);
+  });
+});
+
+describe("v2 reference colors and formula size", () => {
+  it("uses the reference off-white ink for keywords", () => {
+    expect(COLORS.ink).toBe("#EAEAE9");
+  });
+  it("sizes formulas at about 7 % of the canvas height", () => {
+    expect(TYPE.formula / VIDEO.height).toBeGreaterThanOrEqual(0.065);
+    expect(TYPE.formula / VIDEO.height).toBeLessThanOrEqual(0.075);
   });
 });
