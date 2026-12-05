@@ -1,35 +1,49 @@
 import { describe, expect, it } from "vitest";
+import { VIDEO } from "../../design/tokens";
 import timing from "./timing.json";
-import { CUE, SCENE_FRAMES, STARTS, TOTAL_FRAMES } from "./script";
+import { LINE, SFX_CUES, SHOTS, SHOT_KEYS, TOTAL_FRAMES } from "./script";
 
-describe("planaire v2 script", () => {
-  it("scene starts are the cumulative voice slots and the total is their sum", () => {
+const sec = (f: number) => f / VIDEO.fps;
+
+describe("planaire v2 timeline", () => {
+  it("lines start at the cumulative voice slots and the total is their sum", () => {
     let acc = 0;
     timing.slotFrames.forEach((s, i) => {
-      expect(STARTS[i]).toBe(acc);
+      expect(LINE[i]).toBe(acc);
       acc += s;
     });
     expect(TOTAL_FRAMES).toBe(acc);
   });
 
-  it("every cue falls inside its scene", () => {
-    const groups = [CUE.hook, CUE.portrait, CUE.regen, CUE.obstacle, CUE.neo, CUE.anatomy, CUE.outro];
-    groups.forEach((g, i) => {
-      Object.values(g).forEach((f) => {
-        expect(f).toBeGreaterThanOrEqual(0);
-        expect(f).toBeLessThan(SCENE_FRAMES[i]);
-      });
+  it("shots start in order and cover the whole video", () => {
+    const starts = SHOT_KEYS.map((k) => SHOTS[k].from);
+    expect(starts[0]).toBe(0);
+    expect([...starts].sort((a, b) => a - b)).toEqual(starts);
+    const last = SHOTS[SHOT_KEYS[SHOT_KEYS.length - 1]];
+    expect(last.from + last.dur).toBe(TOTAL_FRAMES);
+  });
+
+  // Rules measured on the inspiration (docs/inspiration-analysis.md, R1 and section 10).
+  it("R1: shots average 1.5 to 2.7 s, none shorter than 0.8 s, none longer than 4 s except the final hold", () => {
+    const lens = SHOT_KEYS.slice(0, -1).map((k, i) => SHOTS[SHOT_KEYS[i + 1]].from - SHOTS[k].from);
+    const mean = sec(TOTAL_FRAMES) / SHOT_KEYS.length;
+    expect(mean).toBeGreaterThanOrEqual(1.5);
+    expect(mean).toBeLessThanOrEqual(2.7);
+    lens.forEach((l) => {
+      expect(sec(l)).toBeGreaterThanOrEqual(0.8);
+      expect(sec(l)).toBeLessThanOrEqual(4);
     });
   });
 
-  it("hook cues are ordered like the narration", () => {
-    expect(CUE.hook.kwA).toBeLessThan(CUE.hook.kwB);
-    expect(CUE.hook.cut).toBeLessThan(CUE.hook.kwB);
-    expect(CUE.hook.kwB).toBeLessThan(CUE.hook.kwC);
+  it("R10: the final shot holds at least 2.5 s after the last word", () => {
+    const lastWordMs = timing.captions[timing.captions.length - 1].endMs;
+    expect(sec(TOTAL_FRAMES) - lastWordMs / 1000).toBeGreaterThanOrEqual(2.5);
   });
 
-  it("anatomy cues are ordered like the narration", () => {
-    const a = CUE.anatomy;
-    expect([a.brain, a.eyes, a.mouth, a.anus, a.heart]).toEqual([a.brain, a.eyes, a.mouth, a.anus, a.heart].sort((x, y) => x - y));
+  it("every sound cue falls inside the video", () => {
+    SFX_CUES.forEach((c) => {
+      expect(c.frame).toBeGreaterThanOrEqual(0);
+      expect(c.frame).toBeLessThan(TOTAL_FRAMES);
+    });
   });
 });

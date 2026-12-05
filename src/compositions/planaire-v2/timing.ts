@@ -34,3 +34,22 @@ export function findWordFrame(captions: Caption[], word: string, fromFrame: numb
     .filter((c) => c.w === target && c.f >= fromFrame && c.f < toFrame);
   return hits[nth]?.f ?? null;
 }
+
+/** Shot i runs from its start to the next start plus `overlap` (whip exit under the next entrance); the last one ends at `total`. */
+export function shotSpans(starts: number[], total: number, overlap: number): { from: number; dur: number }[] {
+  starts.forEach((s, i) => {
+    if ((i > 0 && s <= starts[i - 1]) || s >= total) throw new Error(`shot ${i} start ${s} is not increasing or is past ${total}`);
+  });
+  return starts.map((from, i) => ({ from, dur: i < starts.length - 1 ? starts[i + 1] - from + overlap : total - from }));
+}
+
+/** Characters revealed (fractional) when typing from frame `at` at `cps` characters per second. */
+export function typedCount(frame: number, at: number, cps: number, fps: number, length: number): number {
+  if (frame < at) return 0;
+  return Math.min(length, ((frame - at + 1) * cps) / fps);
+}
+
+/** Directional blur (px) from a per-frame displacement, per axis, capped. */
+export function motionBlur(dx: number, dy: number, perPx: number, max: number): { x: number; y: number } {
+  return { x: Math.min(max, Math.abs(dx) * perPx), y: Math.min(max, Math.abs(dy) * perPx) };
+}

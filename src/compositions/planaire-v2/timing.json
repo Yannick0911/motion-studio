@@ -1,686 +1,947 @@
 {
  "fps": 30,
  "slotFrames": [
-  145,
-  167,
-  314,
-  83,
-  155,
-  246,
-  134
+  138,
+  152,
+  134,
+  218,
+  102,
+  175,
+  181,
+  178,
+  146
  ],
  "captions": [
   {
    "text": "Coupe",
-   "startMs": 50,
-   "endMs": 550,
-   "timestampMs": 300,
-   "confidence": 0.8785
+   "startMs": 0,
+   "endMs": 400,
+   "timestampMs": 200,
+   "confidence": 0.837
   },
   {
    "text": " ce",
-   "startMs": 550,
-   "endMs": 770,
-   "timestampMs": 660,
-   "confidence": 0.9349
+   "startMs": 400,
+   "endMs": 620,
+   "timestampMs": 510,
+   "confidence": 0.8901
   },
   {
    "text": " ver",
-   "startMs": 770,
-   "endMs": 950,
-   "timestampMs": 860,
+   "startMs": 620,
+   "endMs": 780,
+   "timestampMs": 700,
    "confidence": 0.0
   },
   {
    "text": " en",
-   "startMs": 950,
-   "endMs": 1030,
-   "timestampMs": 990,
-   "confidence": 0.994
+   "startMs": 780,
+   "endMs": 860,
+   "timestampMs": 820,
+   "confidence": 0.9927
   },
   {
    "text": " deux.",
-   "startMs": 1030,
-   "endMs": 1250,
-   "timestampMs": 1140,
-   "confidence": 0.5691
+   "startMs": 860,
+   "endMs": 1080,
+   "timestampMs": 970,
+   "confidence": 0.5274
   },
   {
    "text": " Tu",
-   "startMs": 1550,
-   "endMs": 1710,
-   "timestampMs": 1630,
-   "confidence": 0.892
+   "startMs": 1440,
+   "endMs": 1620,
+   "timestampMs": 1530,
+   "confidence": 0.9266
   },
   {
    "text": " n'obtiens",
-   "startMs": 1710,
-   "endMs": 2090,
-   "timestampMs": 1900,
+   "startMs": 1620,
+   "endMs": 1960,
+   "timestampMs": 1790,
    "confidence": 0.0
   },
   {
    "text": " pas",
-   "startMs": 2090,
-   "endMs": 2230,
-   "timestampMs": 2160,
-   "confidence": 0.9986
+   "startMs": 1960,
+   "endMs": 2100,
+   "timestampMs": 2030,
+   "confidence": 0.9982
   },
   {
    "text": " deux",
-   "startMs": 2230,
-   "endMs": 2410,
-   "timestampMs": 2320,
-   "confidence": 0.7952
+   "startMs": 2100,
+   "endMs": 2260,
+   "timestampMs": 2180,
+   "confidence": 0.8445
   },
   {
    "text": " moitiés",
-   "startMs": 2410,
-   "endMs": 2650,
-   "timestampMs": 2530,
+   "startMs": 2260,
+   "endMs": 2500,
+   "timestampMs": 2380,
    "confidence": 0.0
   },
   {
-   "text": " mortes.",
-   "startMs": 2650,
-   "endMs": 3110,
-   "timestampMs": 2880,
-   "confidence": 0.9658
+   "text": " mortes,",
+   "startMs": 2500,
+   "endMs": 2960,
+   "timestampMs": 2730,
+   "confidence": 0.9686
   },
   {
-   "text": " Tu",
-   "startMs": 3250,
-   "endMs": 3350,
-   "timestampMs": 3300,
-   "confidence": 0.9876
+   "text": " tu",
+   "startMs": 3260,
+   "endMs": 3360,
+   "timestampMs": 3310,
+   "confidence": 0.9798
   },
   {
    "text": " obtiens",
-   "startMs": 3350,
-   "endMs": 3650,
-   "timestampMs": 3500,
-   "confidence": 0.9561
+   "startMs": 3360,
+   "endMs": 3680,
+   "timestampMs": 3520,
+   "confidence": 0.9509
   },
   {
    "text": " deux",
-   "startMs": 3650,
-   "endMs": 3870,
-   "timestampMs": 3760,
-   "confidence": 0.9793
+   "startMs": 3680,
+   "endMs": 3900,
+   "timestampMs": 3790,
+   "confidence": 0.9595
   },
   {
    "text": " vers.",
-   "startMs": 3870,
-   "endMs": 4620,
-   "timestampMs": 4245,
+   "startMs": 3900,
+   "endMs": 4460,
+   "timestampMs": 4180,
    "confidence": 0.0
   },
   {
    "text": " C'est",
-   "startMs": 4620,
-   "endMs": 5370,
-   "timestampMs": 4995,
+   "startMs": 4460,
+   "endMs": 5020,
+   "timestampMs": 4740,
    "confidence": 0.0
   },
   {
    "text": " une",
-   "startMs": 5370,
-   "endMs": 5550,
-   "timestampMs": 5460,
-   "confidence": 0.9978
+   "startMs": 5020,
+   "endMs": 5200,
+   "timestampMs": 5110,
+   "confidence": 0.9982
   },
   {
    "text": " planaire,",
-   "startMs": 5550,
-   "endMs": 6010,
-   "timestampMs": 5780,
+   "startMs": 5200,
+   "endMs": 5700,
+   "timestampMs": 5450,
    "confidence": 0.0
   },
   {
    "text": " un",
-   "startMs": 6350,
-   "endMs": 6530,
-   "timestampMs": 6440,
-   "confidence": 0.9947
+   "startMs": 5980,
+   "endMs": 6100,
+   "timestampMs": 6040,
+   "confidence": 0.9946
   },
   {
    "text": " ver",
-   "startMs": 6530,
-   "endMs": 6690,
-   "timestampMs": 6610,
+   "startMs": 6100,
+   "endMs": 6300,
+   "timestampMs": 6200,
    "confidence": 0.0
   },
   {
    "text": " plat",
-   "startMs": 6690,
-   "endMs": 6850,
-   "timestampMs": 6770,
-   "confidence": 0.0
+   "startMs": 6300,
+   "endMs": 6440,
+   "timestampMs": 6370,
+   "confidence": 0.1467
   },
   {
    "text": " d'eau",
-   "startMs": 6850,
-   "endMs": 7010,
-   "timestampMs": 6930,
+   "startMs": 6440,
+   "endMs": 6620,
+   "timestampMs": 6530,
    "confidence": 0.0
   },
   {
    "text": " douce,",
-   "startMs": 7010,
-   "endMs": 7430,
-   "timestampMs": 7220,
-   "confidence": 0.982
+   "startMs": 6620,
+   "endMs": 7020,
+   "timestampMs": 6820,
+   "confidence": 0.9931
   },
   {
    "text": " de",
-   "startMs": 7670,
-   "endMs": 7770,
-   "timestampMs": 7720,
-   "confidence": 0.9963
+   "startMs": 7260,
+   "endMs": 7340,
+   "timestampMs": 7300,
+   "confidence": 0.9949
   },
   {
    "text": " quelques",
-   "startMs": 7770,
-   "endMs": 7990,
-   "timestampMs": 7880,
-   "confidence": 0.9702
+   "startMs": 7340,
+   "endMs": 7560,
+   "timestampMs": 7450,
+   "confidence": 0.9485
   },
   {
    "text": " millimètres",
-   "startMs": 7990,
-   "endMs": 8590,
-   "timestampMs": 8290,
-   "confidence": 0.9537
+   "startMs": 7560,
+   "endMs": 8200,
+   "timestampMs": 7880,
+   "confidence": 0.9585
   },
   {
    "text": " à",
-   "startMs": 8590,
-   "endMs": 8710,
-   "timestampMs": 8650,
-   "confidence": 0.9937
+   "startMs": 8200,
+   "endMs": 8300,
+   "timestampMs": 8250,
+   "confidence": 0.995
   },
   {
    "text": " quelques",
-   "startMs": 8710,
-   "endMs": 8970,
-   "timestampMs": 8840,
-   "confidence": 0.9973
+   "startMs": 8300,
+   "endMs": 8520,
+   "timestampMs": 8410,
+   "confidence": 0.9978
   },
   {
    "text": " centimètres.",
-   "startMs": 8970,
-   "endMs": 9650,
-   "timestampMs": 9310,
-   "confidence": 0.978
+   "startMs": 8520,
+   "endMs": 9180,
+   "timestampMs": 8850,
+   "confidence": 0.9817
+  },
+  {
+   "text": " Et",
+   "startMs": 9740,
+   "endMs": 10060,
+   "timestampMs": 9900,
+   "confidence": 0.9665
+  },
+  {
+   "text": " ce",
+   "startMs": 10060,
+   "endMs": 10180,
+   "timestampMs": 10120,
+   "confidence": 0.9929
+  },
+  {
+   "text": " n'est",
+   "startMs": 10180,
+   "endMs": 10300,
+   "timestampMs": 10240,
+   "confidence": 0.0
+  },
+  {
+   "text": " pas",
+   "startMs": 10300,
+   "endMs": 10440,
+   "timestampMs": 10370,
+   "confidence": 0.9993
+  },
+  {
+   "text": " tout.",
+   "startMs": 10440,
+   "endMs": 10620,
+   "timestampMs": 10530,
+   "confidence": 0.9987
   },
   {
    "text": " Coupe-la",
-   "startMs": 10510,
-   "endMs": 11030,
-   "timestampMs": 10770,
+   "startMs": 11040,
+   "endMs": 11360,
+   "timestampMs": 11200,
    "confidence": 0.0
   },
   {
    "text": " en",
-   "startMs": 11030,
-   "endMs": 11210,
-   "timestampMs": 11120,
-   "confidence": 0.9824
+   "startMs": 11360,
+   "endMs": 11480,
+   "timestampMs": 11420,
+   "confidence": 0.9977
   },
   {
    "text": " trois,",
-   "startMs": 11210,
-   "endMs": 11450,
-   "timestampMs": 11330,
-   "confidence": 0.9646
+   "startMs": 11480,
+   "endMs": 11720,
+   "timestampMs": 11600,
+   "confidence": 0.9751
   },
   {
    "text": " chaque",
-   "startMs": 11970,
-   "endMs": 12170,
-   "timestampMs": 12070,
+   "startMs": 12060,
+   "endMs": 12220,
+   "timestampMs": 12140,
    "confidence": 0.9982
   },
   {
    "text": " morceau",
-   "startMs": 12170,
-   "endMs": 12590,
-   "timestampMs": 12380,
-   "confidence": 0.9963
+   "startMs": 12220,
+   "endMs": 12580,
+   "timestampMs": 12400,
+   "confidence": 0.9959
   },
   {
    "text": " reforme",
-   "startMs": 12590,
-   "endMs": 13090,
-   "timestampMs": 12840,
-   "confidence": 0.7803
+   "startMs": 12580,
+   "endMs": 13040,
+   "timestampMs": 12810,
+   "confidence": 0.7495
   },
   {
    "text": " un",
-   "startMs": 13090,
-   "endMs": 13210,
-   "timestampMs": 13150,
-   "confidence": 0.9981
+   "startMs": 13040,
+   "endMs": 13160,
+   "timestampMs": 13100,
+   "confidence": 0.9979
   },
   {
    "text": " ver",
-   "startMs": 13210,
-   "endMs": 13390,
-   "timestampMs": 13300,
+   "startMs": 13160,
+   "endMs": 13340,
+   "timestampMs": 13250,
    "confidence": 0.0
   },
   {
    "text": " complet.",
-   "startMs": 13390,
-   "endMs": 13730,
-   "timestampMs": 13560,
-   "confidence": 0.9927
+   "startMs": 13340,
+   "endMs": 13640,
+   "timestampMs": 13490,
+   "confidence": 0.991
   },
   {
    "text": " En",
-   "startMs": 14170,
-   "endMs": 14290,
-   "timestampMs": 14230,
-   "confidence": 0.9936
+   "startMs": 14700,
+   "endMs": 15120,
+   "timestampMs": 14910,
+   "confidence": 0.995
   },
   {
-   "text": " dix-huit",
-   "startMs": 14290,
-   "endMs": 14637,
-   "timestampMs": 14464,
+   "text": " mille",
+   "startMs": 15120,
+   "endMs": 15225,
+   "timestampMs": 15172,
+   "confidence": 0.0
+  },
+  {
+   "text": " huit",
+   "startMs": 15225,
+   "endMs": 15330,
+   "timestampMs": 15278,
    "confidence": 0.0
   },
   {
    "text": " cent",
-   "startMs": 14637,
-   "endMs": 14983,
-   "timestampMs": 14810,
+   "startMs": 15330,
+   "endMs": 15435,
+   "timestampMs": 15382,
    "confidence": 0.0
   },
   {
    "text": " quatre-vingt-dix-huit,",
-   "startMs": 14983,
-   "endMs": 15330,
-   "timestampMs": 15156,
+   "startMs": 15435,
+   "endMs": 15540,
+   "timestampMs": 15488,
+   "confidence": 0.0
+  },
+  {
+   "text": " le",
+   "startMs": 16200,
+   "endMs": 16280,
+   "timestampMs": 16240,
+   "confidence": 0.9949
+  },
+  {
+   "text": " biologiste",
+   "startMs": 16280,
+   "endMs": 16840,
+   "timestampMs": 16560,
+   "confidence": 0.932
+  },
+  {
+   "text": " Thomas",
+   "startMs": 16840,
+   "endMs": 17200,
+   "timestampMs": 17020,
+   "confidence": 0.9082
+  },
+  {
+   "text": " Hunt",
+   "startMs": 17200,
+   "endMs": 17510,
+   "timestampMs": 17355,
    "confidence": 0.0
   },
   {
    "text": " Morgan",
-   "startMs": 16070,
-   "endMs": 16250,
-   "timestampMs": 16160,
-   "confidence": 0.9514
+   "startMs": 17510,
+   "endMs": 17820,
+   "timestampMs": 17665,
+   "confidence": 0.0
   },
   {
    "text": " rapportait",
-   "startMs": 16250,
-   "endMs": 16810,
-   "timestampMs": 16530,
-   "confidence": 0.958
+   "startMs": 17820,
+   "endMs": 18240,
+   "timestampMs": 18030,
+   "confidence": 0.9147
   },
   {
    "text": " qu'un",
-   "startMs": 16810,
-   "endMs": 16990,
-   "timestampMs": 16900,
+   "startMs": 18240,
+   "endMs": 18563,
+   "timestampMs": 18402,
    "confidence": 0.0
   },
   {
    "text": " fragment",
-   "startMs": 16990,
-   "endMs": 17290,
-   "timestampMs": 17140,
-   "confidence": 0.9841
-  },
-  {
-   "text": " d'environ",
-   "startMs": 17290,
-   "endMs": 17970,
-   "timestampMs": 17630,
+   "startMs": 18563,
+   "endMs": 18887,
+   "timestampMs": 18725,
    "confidence": 0.0
   },
   {
-   "text": " un",
-   "startMs": 17970,
-   "endMs": 18450,
-   "timestampMs": 18210,
-   "confidence": 0.9813
+   "text": " d'un",
+   "startMs": 18887,
+   "endMs": 19210,
+   "timestampMs": 19048,
+   "confidence": 0.0
   },
   {
    "text": " deux",
-   "startMs": 18450,
-   "endMs": 18863,
-   "timestampMs": 18656,
+   "startMs": 19210,
+   "endMs": 19533,
+   "timestampMs": 19372,
    "confidence": 0.0
   },
   {
    "text": " cent",
-   "startMs": 18863,
-   "endMs": 19277,
-   "timestampMs": 19070,
+   "startMs": 19533,
+   "endMs": 19857,
+   "timestampMs": 19695,
    "confidence": 0.0
   },
   {
    "text": " soixante-dix-neuvième",
-   "startMs": 19277,
-   "endMs": 19690,
-   "timestampMs": 19484,
+   "startMs": 19857,
+   "endMs": 20180,
+   "timestampMs": 20018,
+   "confidence": 0.0
+  },
+  {
+   "text": " du",
+   "startMs": 20180,
+   "endMs": 20320,
+   "timestampMs": 20250,
+   "confidence": 0.7985
+  },
+  {
+   "text": " ver",
+   "startMs": 20320,
+   "endMs": 20540,
+   "timestampMs": 20430,
    "confidence": 0.0
   },
   {
    "text": " suffisait.",
-   "startMs": 19690,
-   "endMs": 20210,
-   "timestampMs": 19950,
-   "confidence": 0.9862
+   "startMs": 20540,
+   "endMs": 20960,
+   "timestampMs": 20750,
+   "confidence": 0.8761
   },
   {
-   "text": " Mais",
-   "startMs": 21170,
-   "endMs": 21410,
-   "timestampMs": 21290,
-   "confidence": 0.8729
-  },
-  {
-   "text": " attends,",
-   "startMs": 21410,
-   "endMs": 21730,
-   "timestampMs": 21570,
-   "confidence": 0.6176
+   "text": " Alors",
+   "startMs": 21540,
+   "endMs": 21900,
+   "timestampMs": 21720,
+   "confidence": 0.9869
   },
   {
    "text": " comment",
-   "startMs": 22170,
-   "endMs": 22350,
-   "timestampMs": 22260,
-   "confidence": 0.9954
+   "startMs": 22060,
+   "endMs": 22180,
+   "timestampMs": 22120,
+   "confidence": 0.9908
   },
   {
-   "text": " est-ce",
-   "startMs": 22350,
-   "endMs": 22630,
-   "timestampMs": 22490,
-   "confidence": 0.0
+   "text": " un",
+   "startMs": 22180,
+   "endMs": 22400,
+   "timestampMs": 22290,
+   "confidence": 0.3153
   },
   {
-   "text": " possible",
-   "startMs": 22630,
-   "endMs": 23050,
-   "timestampMs": 22840,
-   "confidence": 0.9977
+   "text": " si",
+   "startMs": 22400,
+   "endMs": 22440,
+   "timestampMs": 22420,
+   "confidence": 0.8633
   },
   {
-   "text": " ?",
-   "startMs": 23050,
-   "endMs": 23490,
-   "timestampMs": 23270,
-   "confidence": 0.81
-  },
-  {
-   "text": " Son",
-   "startMs": 24010,
-   "endMs": 24170,
-   "timestampMs": 24090,
-   "confidence": 0.9677
-  },
-  {
-   "text": " secret,",
-   "startMs": 24170,
-   "endMs": 24530,
-   "timestampMs": 24350,
-   "confidence": 0.9949
-  },
-  {
-   "text": " les",
-   "startMs": 25090,
-   "endMs": 25190,
-   "timestampMs": 25140,
-   "confidence": 0.9307
-  },
-  {
-   "text": " néoblastes,",
-   "startMs": 25190,
-   "endMs": 26110,
-   "timestampMs": 25650,
-   "confidence": 0.8986
-  },
-  {
-   "text": " des",
-   "startMs": 26250,
-   "endMs": 26410,
-   "timestampMs": 26330,
-   "confidence": 0.989
-  },
-  {
-   "text": " cellules",
-   "startMs": 26410,
-   "endMs": 26670,
-   "timestampMs": 26540,
-   "confidence": 0.9873
-  },
-  {
-   "text": " souches",
-   "startMs": 26670,
-   "endMs": 27030,
-   "timestampMs": 26850,
-   "confidence": 0.8113
-  },
-  {
-   "text": " présentes",
-   "startMs": 27030,
-   "endMs": 27390,
-   "timestampMs": 27210,
-   "confidence": 0.9711
-  },
-  {
-   "text": " chez",
-   "startMs": 27390,
-   "endMs": 27570,
-   "timestampMs": 27480,
-   "confidence": 0.999
-  },
-  {
-   "text": " l'adulte.",
-   "startMs": 27570,
-   "endMs": 28170,
-   "timestampMs": 27870,
-   "confidence": 0.0
-  },
-  {
-   "text": " Un",
-   "startMs": 29010,
-   "endMs": 29450,
-   "timestampMs": 29230,
-   "confidence": 0.8847
-  },
-  {
-   "text": " cerveau",
-   "startMs": 29450,
-   "endMs": 29890,
-   "timestampMs": 29670,
-   "confidence": 0.9667
-  },
-  {
-   "text": " en",
-   "startMs": 29890,
-   "endMs": 30110,
-   "timestampMs": 30000,
-   "confidence": 0.922
-  },
-  {
-   "text": " deux",
-   "startMs": 30110,
-   "endMs": 30350,
-   "timestampMs": 30230,
-   "confidence": 0.9134
-  },
-  {
-   "text": " lobes,",
-   "startMs": 30350,
-   "endMs": 30710,
-   "timestampMs": 30530,
-   "confidence": 0.0
-  },
-  {
-   "text": " deux",
-   "startMs": 30950,
-   "endMs": 31250,
-   "timestampMs": 31100,
-   "confidence": 0.9686
-  },
-  {
-   "text": " yeux",
-   "startMs": 31250,
-   "endMs": 31390,
-   "timestampMs": 31320,
-   "confidence": 0.9989
-  },
-  {
-   "text": " simples,",
-   "startMs": 31390,
-   "endMs": 31810,
-   "timestampMs": 31600,
-   "confidence": 0.9989
-  },
-  {
-   "text": " une",
-   "startMs": 32230,
-   "endMs": 32350,
-   "timestampMs": 32290,
-   "confidence": 0.9887
-  },
-  {
-   "text": " bouche",
-   "startMs": 32350,
-   "endMs": 32690,
-   "timestampMs": 32520,
-   "confidence": 0.9771
-  },
-  {
-   "text": " au",
-   "startMs": 32690,
-   "endMs": 32850,
-   "timestampMs": 32770,
-   "confidence": 0.995
-  },
-  {
-   "text": " milieu",
-   "startMs": 32850,
-   "endMs": 33010,
-   "timestampMs": 32930,
-   "confidence": 0.9975
-  },
-  {
-   "text": " du",
-   "startMs": 33010,
-   "endMs": 33210,
-   "timestampMs": 33110,
-   "confidence": 0.9985
-  },
-  {
-   "text": " ventre.",
-   "startMs": 33210,
-   "endMs": 33650,
-   "timestampMs": 33430,
-   "confidence": 0.9942
-  },
-  {
-   "text": " Pas",
-   "startMs": 33990,
-   "endMs": 34150,
-   "timestampMs": 34070,
-   "confidence": 0.98
-  },
-  {
-   "text": " d'anus,",
-   "startMs": 34150,
-   "endMs": 34570,
-   "timestampMs": 34360,
-   "confidence": 0.0
-  },
-  {
-   "text": " pas",
-   "startMs": 34870,
-   "endMs": 35010,
-   "timestampMs": 34940,
+   "text": " petit",
+   "startMs": 22440,
+   "endMs": 22640,
+   "timestampMs": 22540,
    "confidence": 0.9958
   },
   {
-   "text": " de",
-   "startMs": 35010,
-   "endMs": 35150,
-   "timestampMs": 35080,
-   "confidence": 0.9645
+   "text": " morceau",
+   "startMs": 22640,
+   "endMs": 23020,
+   "timestampMs": 22830,
+   "confidence": 0.9992
   },
   {
-   "text": " cœur,",
-   "startMs": 35150,
-   "endMs": 35350,
-   "timestampMs": 35250,
-   "confidence": 0.5518
+   "text": " sait-il",
+   "startMs": 23100,
+   "endMs": 23360,
+   "timestampMs": 23230,
+   "confidence": 0.0
   },
   {
-   "text": " pas",
-   "startMs": 35790,
-   "endMs": 35930,
-   "timestampMs": 35860,
+   "text": " ce",
+   "startMs": 23360,
+   "endMs": 23480,
+   "timestampMs": 23420,
+   "confidence": 0.9438
+  },
+  {
+   "text": " qui",
+   "startMs": 23480,
+   "endMs": 23600,
+   "timestampMs": 23540,
+   "confidence": 0.9164
+  },
+  {
+   "text": " lui",
+   "startMs": 23600,
+   "endMs": 23740,
+   "timestampMs": 23670,
+   "confidence": 0.9981
+  },
+  {
+   "text": " manque",
+   "startMs": 23740,
+   "endMs": 23960,
+   "timestampMs": 23850,
+   "confidence": 0.9796
+  },
+  {
+   "text": " ?",
+   "startMs": 23960,
+   "endMs": 25000,
+   "timestampMs": 24480,
+   "confidence": 0.7786
+  },
+  {
+   "text": " Son",
+   "startMs": 25000,
+   "endMs": 25240,
+   "timestampMs": 25120,
+   "confidence": 0.8751
+  },
+  {
+   "text": " secret,",
+   "startMs": 25240,
+   "endMs": 25580,
+   "timestampMs": 25410,
+   "confidence": 0.993
+  },
+  {
+   "text": " les",
+   "startMs": 25900,
+   "endMs": 26000,
+   "timestampMs": 25950,
+   "confidence": 0.9802
+  },
+  {
+   "text": " néoblastes,",
+   "startMs": 26000,
+   "endMs": 26880,
+   "timestampMs": 26440,
+   "confidence": 0.9343
+  },
+  {
+   "text": " des",
+   "startMs": 26940,
+   "endMs": 27080,
+   "timestampMs": 27010,
+   "confidence": 0.9812
+  },
+  {
+   "text": " cellules",
+   "startMs": 27080,
+   "endMs": 27420,
+   "timestampMs": 27250,
+   "confidence": 0.9899
+  },
+  {
+   "text": " souches",
+   "startMs": 27420,
+   "endMs": 27740,
+   "timestampMs": 27580,
+   "confidence": 0.8324
+  },
+  {
+   "text": " présentes",
+   "startMs": 27740,
+   "endMs": 28140,
+   "timestampMs": 27940,
+   "confidence": 0.0
+  },
+  {
+   "text": " partout",
+   "startMs": 28140,
+   "endMs": 28420,
+   "timestampMs": 28280,
+   "confidence": 0.9973
+  },
+  {
+   "text": " dans",
+   "startMs": 28420,
+   "endMs": 28580,
+   "timestampMs": 28500,
+   "confidence": 0.9966
+  },
+  {
+   "text": " son",
+   "startMs": 28580,
+   "endMs": 28720,
+   "timestampMs": 28650,
    "confidence": 0.9988
   },
   {
-   "text": " de",
-   "startMs": 35930,
-   "endMs": 36090,
-   "timestampMs": 36010,
-   "confidence": 0.9967
+   "text": " corps,",
+   "startMs": 28720,
+   "endMs": 29080,
+   "timestampMs": 28900,
+   "confidence": 0.9977
   },
   {
-   "text": " poumons.",
-   "startMs": 36090,
-   "endMs": 36980,
-   "timestampMs": 36535,
+   "text": " même",
+   "startMs": 29380,
+   "endMs": 29520,
+   "timestampMs": 29450,
+   "confidence": 0.9992
+  },
+  {
+   "text": " chez",
+   "startMs": 29520,
+   "endMs": 29680,
+   "timestampMs": 29600,
+   "confidence": 0.9998
+  },
+  {
+   "text": " l'adulte.",
+   "startMs": 29680,
+   "endMs": 30560,
+   "timestampMs": 30120,
+   "confidence": 0.0
+  },
+  {
+   "text": " Après",
+   "startMs": 30780,
+   "endMs": 31120,
+   "timestampMs": 30950,
+   "confidence": 0.9881
+  },
+  {
+   "text": " une",
+   "startMs": 31120,
+   "endMs": 31340,
+   "timestampMs": 31230,
+   "confidence": 0.9952
+  },
+  {
+   "text": " coupure,",
+   "startMs": 31340,
+   "endMs": 31900,
+   "timestampMs": 31620,
+   "confidence": 0.9899
+  },
+  {
+   "text": " elles",
+   "startMs": 32120,
+   "endMs": 32310,
+   "timestampMs": 32215,
+   "confidence": 0.0
+  },
+  {
+   "text": " migrent",
+   "startMs": 32310,
+   "endMs": 32500,
+   "timestampMs": 32405,
+   "confidence": 0.0
+  },
+  {
+   "text": " vers",
+   "startMs": 32500,
+   "endMs": 32640,
+   "timestampMs": 32570,
+   "confidence": 0.9971
+  },
+  {
+   "text": " la",
+   "startMs": 32640,
+   "endMs": 32820,
+   "timestampMs": 32730,
+   "confidence": 0.98
+  },
+  {
+   "text": " plaie",
+   "startMs": 32820,
+   "endMs": 33160,
+   "timestampMs": 32990,
+   "confidence": 0.8553
+  },
+  {
+   "text": " et",
+   "startMs": 33160,
+   "endMs": 33360,
+   "timestampMs": 33260,
+   "confidence": 0.8781
+  },
+  {
+   "text": " reconstruisent",
+   "startMs": 33360,
+   "endMs": 33980,
+   "timestampMs": 33670,
+   "confidence": 0.0
+  },
+  {
+   "text": " tout,",
+   "startMs": 33980,
+   "endMs": 34160,
+   "timestampMs": 34070,
+   "confidence": 0.9518
+  },
+  {
+   "text": " la",
+   "startMs": 34420,
+   "endMs": 34540,
+   "timestampMs": 34480,
+   "confidence": 0.9926
+  },
+  {
+   "text": " tête,",
+   "startMs": 34540,
+   "endMs": 34760,
+   "timestampMs": 34650,
+   "confidence": 0.9934
+  },
+  {
+   "text": " le",
+   "startMs": 35140,
+   "endMs": 35240,
+   "timestampMs": 35190,
+   "confidence": 0.9982
+  },
+  {
+   "text": " cerveau,",
+   "startMs": 35240,
+   "endMs": 35680,
+   "timestampMs": 35460,
+   "confidence": 0.9958
+  },
+  {
+   "text": " les",
+   "startMs": 35920,
+   "endMs": 36040,
+   "timestampMs": 35980,
+   "confidence": 0.9962
+  },
+  {
+   "text": " yeux.",
+   "startMs": 36040,
+   "endMs": 36260,
+   "timestampMs": 36150,
+   "confidence": 0.9985
+  },
+  {
+   "text": " Et",
+   "startMs": 36940,
+   "endMs": 37040,
+   "timestampMs": 36990,
+   "confidence": 0.9839
+  },
+  {
+   "text": " sa",
+   "startMs": 37040,
+   "endMs": 37200,
+   "timestampMs": 37120,
+   "confidence": 0.9927
+  },
+  {
+   "text": " bouche",
+   "startMs": 37200,
+   "endMs": 37560,
+   "timestampMs": 37380,
+   "confidence": 0.9749
+  },
+  {
+   "text": " est",
+   "startMs": 37560,
+   "endMs": 37800,
+   "timestampMs": 37680,
+   "confidence": 0.9906
+  },
+  {
+   "text": " au",
+   "startMs": 37800,
+   "endMs": 37940,
+   "timestampMs": 37870,
+   "confidence": 0.9937
+  },
+  {
+   "text": " milieu",
+   "startMs": 37940,
+   "endMs": 38120,
+   "timestampMs": 38030,
+   "confidence": 0.9937
+  },
+  {
+   "text": " du",
+   "startMs": 38120,
+   "endMs": 38320,
+   "timestampMs": 38220,
+   "confidence": 0.9986
+  },
+  {
+   "text": " ventre.",
+   "startMs": 38320,
+   "endMs": 38740,
+   "timestampMs": 38530,
+   "confidence": 0.9956
+  },
+  {
+   "text": " Elle",
+   "startMs": 39220,
+   "endMs": 39360,
+   "timestampMs": 39290,
+   "confidence": 0.9787
+  },
+  {
+   "text": " sert",
+   "startMs": 39360,
+   "endMs": 39640,
+   "timestampMs": 39500,
+   "confidence": 0.9807
+  },
+  {
+   "text": " d'entrée",
+   "startMs": 39640,
+   "endMs": 39830,
+   "timestampMs": 39735,
+   "confidence": 0.0
+  },
+  {
+   "text": " et",
+   "startMs": 39830,
+   "endMs": 40020,
+   "timestampMs": 39925,
+   "confidence": 0.0
+  },
+  {
+   "text": " de",
+   "startMs": 40020,
+   "endMs": 40160,
+   "timestampMs": 40090,
+   "confidence": 0.636
+  },
+  {
+   "text": " sortie,",
+   "startMs": 40160,
+   "endMs": 40500,
+   "timestampMs": 40330,
+   "confidence": 0.9653
+  },
+  {
+   "text": " car",
+   "startMs": 40780,
+   "endMs": 40900,
+   "timestampMs": 40840,
+   "confidence": 0.9952
+  },
+  {
+   "text": " la",
+   "startMs": 40900,
+   "endMs": 41060,
+   "timestampMs": 40980,
+   "confidence": 0.9947
+  },
+  {
+   "text": " planaire",
+   "startMs": 41060,
+   "endMs": 41310,
+   "timestampMs": 41185,
+   "confidence": 0.0
+  },
+  {
+   "text": " n'a",
+   "startMs": 41310,
+   "endMs": 41560,
+   "timestampMs": 41435,
+   "confidence": 0.0
+  },
+  {
+   "text": " pas",
+   "startMs": 41560,
+   "endMs": 41700,
+   "timestampMs": 41630,
+   "confidence": 0.9987
+  },
+  {
+   "text": " d'anus.",
+   "startMs": 41700,
+   "endMs": 42520,
+   "timestampMs": 42110,
    "confidence": 0.0
   },
   {
    "text": " Abonne-toi",
-   "startMs": 36980,
-   "endMs": 37870,
-   "timestampMs": 37425,
+   "startMs": 42520,
+   "endMs": 43340,
+   "timestampMs": 42930,
    "confidence": 0.0
   },
   {
    "text": " pour",
-   "startMs": 37870,
-   "endMs": 38070,
-   "timestampMs": 37970,
-   "confidence": 0.9924
+   "startMs": 43340,
+   "endMs": 43520,
+   "timestampMs": 43430,
+   "confidence": 0.9879
   },
   {
    "text": " plus",
-   "startMs": 38070,
-   "endMs": 38270,
-   "timestampMs": 38170,
-   "confidence": 0.9954
+   "startMs": 43520,
+   "endMs": 43700,
+   "timestampMs": 43610,
+   "confidence": 0.9963
   },
   {
    "text": " de",
-   "startMs": 38270,
-   "endMs": 38370,
-   "timestampMs": 38320,
-   "confidence": 0.9958
+   "startMs": 43700,
+   "endMs": 43820,
+   "timestampMs": 43760,
+   "confidence": 0.9969
   },
   {
    "text": " bêtes",
-   "startMs": 38370,
-   "endMs": 38530,
-   "timestampMs": 38450,
-   "confidence": 0.6983
+   "startMs": 43820,
+   "endMs": 44000,
+   "timestampMs": 43910,
+   "confidence": 0.6041
   },
   {
    "text": " bizarres.",
-   "startMs": 38530,
-   "endMs": 39210,
-   "timestampMs": 38870,
-   "confidence": 0.9708
+   "startMs": 44000,
+   "endMs": 44560,
+   "timestampMs": 44280,
+   "confidence": 0.9775
   }
  ],
  "needsReview": [
@@ -691,23 +952,34 @@
   "C'est",
   "planaire,",
   "ver",
-  "plat",
   "d'eau",
+  "n'est",
   "Coupe-la",
   "ver",
-  "dix-huit",
+  "mille",
+  "huit",
   "cent",
   "quatre-vingt-dix-huit,",
+  "Hunt",
+  "Morgan",
   "qu'un",
-  "d'environ",
+  "fragment",
+  "d'un",
   "deux",
   "cent",
   "soixante-dix-neuvième",
-  "est-ce",
+  "ver",
+  "sait-il",
+  "présentes",
   "l'adulte.",
-  "lobes,",
-  "d'anus,",
-  "poumons.",
+  "elles",
+  "migrent",
+  "reconstruisent",
+  "d'entrée",
+  "et",
+  "planaire",
+  "n'a",
+  "d'anus.",
   "Abonne-toi"
  ]
 }

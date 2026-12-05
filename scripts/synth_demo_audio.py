@@ -6,6 +6,7 @@ Usage: npm run demo:assets
 """
 from __future__ import annotations
 
+import json
 import sys
 import wave
 from pathlib import Path
@@ -17,7 +18,8 @@ BPM = 100
 BEAT = 60 / BPM
 T0 = 0.3  # first beat (seconds), must match BEATS_SEC offset in src/compositions/planaire/script.ts
 DURATION = 35.5
-OUT = Path(__file__).resolve().parents[1] / "public" / "sounds" / "generated"
+ROOT = Path(__file__).resolve().parents[1]
+OUT = ROOT / "public" / "sounds" / "generated"
 rng = np.random.default_rng(7)
 
 
@@ -221,7 +223,10 @@ def main() -> None:
     global DURATION
     OUT.mkdir(parents=True, exist_ok=True)
     write_wav(OUT / "planaire_music.wav", music())
-    DURATION = float(sys.argv[sys.argv.index("--v2-duration") + 1]) if "--v2-duration" in sys.argv else 41.6
+    # v2 music follows the voice timing (src/compositions/planaire-v2/timing.json), unless --v2-duration is given.
+    timing = json.loads((ROOT / "src" / "compositions" / "planaire-v2" / "timing.json").read_text(encoding="utf-8"))
+    auto = sum(timing["slotFrames"]) / timing["fps"] + 0.1
+    DURATION = float(sys.argv[sys.argv.index("--v2-duration") + 1]) if "--v2-duration" in sys.argv else auto
     write_wav(OUT / "planaire_v2_music.wav", music())
     for name, fx in [("whoosh", whoosh()), ("slice", slice_fx()), ("pop", pop_fx()), ("ding", ding_fx()), ("sparkle", sparkle_fx())]:
         write_wav(OUT / f"{name}.wav", fx)

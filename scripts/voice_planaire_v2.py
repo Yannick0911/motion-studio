@@ -23,9 +23,11 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 FPS = 30
-LEAD_MS = 200
-TAIL_MS_DEFAULT = 450
-TAIL_MS_BY_SCENE = {3: 250, 6: 2200}  # quick "but wait", long final hold (R10)
+LEAD_MS = 120
+TAIL_MS_DEFAULT = 220  # the reference voice almost never pauses (R9)
+TAIL_MS_BY_SCENE = {4: 450, 8: 2800}  # beat after the question (R3), long final hold (R10)
+LENGTH_SCALE = "0.9"  # Piper speed: about 4 words/s, close to the reference 4.2 (R9)
+SENTENCE_SILENCE = "0.12"
 PIPER_DIR = ROOT / "tools" / "piper"
 MODEL = PIPER_DIR / "fr_FR-siwis-medium.onnx"
 NARRATION = ROOT / "scripts" / "planaire_v2_narration.txt"
@@ -57,7 +59,8 @@ def synth(lines: list[str]) -> None:
     for i, text in enumerate(lines):
         out = PIPER_DIR / f"scene_{i}.wav"
         subprocess.run(
-            [sys.executable, "-m", "piper", "-m", str(MODEL), "-f", str(out)],
+            [sys.executable, "-m", "piper", "-m", str(MODEL), "-f", str(out),
+             "--length-scale", LENGTH_SCALE, "--sentence-silence", SENTENCE_SILENCE],
             input=text.encode("utf-8"), check=True, capture_output=True,
         )
 

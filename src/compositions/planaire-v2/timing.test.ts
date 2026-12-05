@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Caption } from "@remotion/captions";
 import { sceneStarts, totalDuration } from "../../utils/timeline";
-import { findWordFrame, handPath, sceneFramesFromSlots, wordsInRange } from "./timing";
+import { findWordFrame, handPath, motionBlur, sceneFramesFromSlots, shotSpans, typedCount, wordsInRange } from "./timing";
 
 describe("sceneFramesFromSlots", () => {
   it("adds the transition overlap to every scene except the last", () => {
@@ -44,5 +44,35 @@ describe("findWordFrame", () => {
     expect(findWordFrame(caps, "deux", 0, 120, 30, 1)).toBe(60);
     expect(findWordFrame(caps, "deux", 40, 120, 30)).toBe(60);
     expect(findWordFrame(caps, "absent", 0, 120, 30)).toBeNull();
+  });
+});
+
+describe("shotSpans", () => {
+  it("lasts until the next shot plus the overlap, the last one until the end", () => {
+    expect(shotSpans([0, 40, 100], 160, 4)).toEqual([
+      { from: 0, dur: 44 },
+      { from: 40, dur: 64 },
+      { from: 100, dur: 60 },
+    ]);
+  });
+  it("rejects starts that are not strictly increasing or past the end", () => {
+    expect(() => shotSpans([0, 40, 40], 160, 4)).toThrow();
+    expect(() => shotSpans([0, 170], 160, 4)).toThrow();
+  });
+});
+
+describe("typedCount", () => {
+  it("reveals characters at the given rate from the start frame, clamped to the text length", () => {
+    expect(typedCount(9, 10, 24, 30, 8)).toBe(0);
+    expect(typedCount(10, 10, 24, 30, 8)).toBeCloseTo(0.8, 5);
+    expect(typedCount(15, 10, 24, 30, 8)).toBeCloseTo(4.8, 5);
+    expect(typedCount(100, 10, 24, 30, 8)).toBe(8);
+  });
+});
+
+describe("motionBlur", () => {
+  it("is proportional to the per-frame displacement on each axis and capped", () => {
+    expect(motionBlur(30, 0, 0.3, 40)).toEqual({ x: 9, y: 0 });
+    expect(motionBlur(-10, 500, 0.3, 40)).toEqual({ x: 3, y: 40 });
   });
 });
