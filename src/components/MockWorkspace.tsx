@@ -1,69 +1,71 @@
 import React, { useEffect, useState } from "react";
-import {
-  continueRender,
-  delayRender,
-  Img,
-  interpolate,
-  staticFile,
-  useCurrentFrame,
-  useVideoConfig,
-} from "remotion";
-import { codeToTokens, type ThemedToken } from "shiki";
+import { Img, interpolate, staticFile, useCurrentFrame, useDelayRender, useVideoConfig } from "remotion";
+import { createHighlighterCore, type HighlighterCore, type ThemedToken } from "shiki/core";
+import { createJavaScriptRegexEngine } from "shiki/engine/javascript";
 import { Code2, Cpu, Terminal as TerminalIcon } from "lucide-react";
+import { FONT } from "../design/fonts";
+import { COLORS, SAFE_ZONE, TYPE } from "../design/tokens";
 import { useSnappySpring } from "../utils/motion";
+
+const THEME = "github-dark-default";
+let highlighterPromise: Promise<HighlighterCore> | null = null;
+
+/** Lightweight shiki: JS regex engine (no WASM) and only the languages we actually show. */
+function getHighlighter(): Promise<HighlighterCore> {
+  if (!highlighterPromise) {
+    highlighterPromise = createHighlighterCore({
+      themes: [import("@shikijs/themes/github-dark-default")],
+      langs: [
+        import("@shikijs/langs/typescript"),
+        import("@shikijs/langs/tsx"),
+        import("@shikijs/langs/bash"),
+        import("@shikijs/langs/python"),
+      ],
+      engine: createJavaScriptRegexEngine(),
+    });
+  }
+  return highlighterPromise;
+}
 
 export interface MockWorkspaceProps {
   title?: string;
   filename?: string;
+  /** Keep lines short: ~36 characters max and 6-10 lines (phone legibility). */
   code: string;
-  language?: string;
+  language?: "typescript" | "tsx" | "bash" | "python";
   terminalLines?: string[];
   screenshotFile?: string;
   enterDelayFrames?: number;
 }
 
 export const MockWorkspace: React.FC<MockWorkspaceProps> = ({
-  title = "motion-studio — Antigravity IDE",
-  filename = "src/compositions/MainVertical.tsx",
+  title = "motion-studio",
+  filename = "scene.tsx",
   code,
   language = "tsx",
-  terminalLines = [
-    "$ npx remotion render src/index.ts MainVertical out/video.mp4",
-    "[ok] 60 fps | 1080x1920 | libx264 + aac",
-  ],
+  terminalLines = ["$ npm run render", "[ok] 30 fps | 1080x1920"],
   screenshotFile,
   enterDelayFrames = 0,
 }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
   const [tokens, setTokens] = useState<ThemedToken[][] | null>(null);
-  const [handle] = useState(() =>
-    delayRender("Shiki syntax highlighting in MockWorkspace")
-  );
+  const { delayRender, continueRender, cancelRender } = useDelayRender();
+  const [handle] = useState(() => delayRender("Shiki syntax highlighting in MockWorkspace"));
 
   useEffect(() => {
     let cancelled = false;
-    codeToTokens(code, {
-      lang: language as Parameters<typeof codeToTokens>[1]["lang"],
-      theme: "github-dark-default",
-    })
-      .then((res) => {
-        if (!cancelled) {
-          setTokens(res.tokens);
-          continueRender(handle);
-        }
+    getHighlighter()
+      .then((hl) => {
+        if (cancelled) return;
+        setTokens(hl.codeToTokens(code, { lang: language, theme: THEME }).tokens);
+        continueRender(handle);
       })
-      .catch(() => {
-        if (!cancelled) {
-          setTokens([]);
-          continueRender(handle);
-        }
-      });
-
+      .catch((err) => cancelRender(err));
     return () => {
       cancelled = true;
     };
-  }, [code, language, handle]);
+  }, [code, language, handle, continueRender, cancelRender]);
 
   const progress = useSnappySpring(frame, fps, enterDelayFrames, "snappy");
   const translateY = interpolate(progress, [0, 1], [60, 0]);
@@ -73,46 +75,53 @@ export const MockWorkspace: React.FC<MockWorkspaceProps> = ({
   return (
     <div
       style={{
+        width: SAFE_ZONE.width,
         transform: `translateY(${translateY}px) scale(${scale})`,
         opacity,
+        borderRadius: 28,
+        border: `2px solid ${COLORS.border}`,
+        backgroundColor: COLORS.bg,
+        boxShadow: "0 0 60px rgba(0,240,255,0.14)",
+        overflow: "hidden",
+        fontFamily: FONT.mono,
       }}
-      className="w-full rounded-2xl border border-[#30363D] bg-[#0D1117] shadow-[0_0_50px_rgba(0,240,255,0.12)] overflow-hidden flex flex-col"
     >
-      {/* Window chrome */}
-      <div className="flex items-center justify-between px-5 py-3.5 bg-[#161B22] border-b border-[#30363D]">
-        <div className="flex items-center gap-2.5">
-          <span className="w-3 h-3 rounded-full bg-[#FF2E97] inline-block" />
-          <span className="w-3 h-3 rounded-full bg-[#FFB800] inline-block" />
-          <span className="w-3 h-3 rounded-full bg-[#39FF14] inline-block" />
+      <div
+        style={{
+          display: "flex",
+          alignItems: "center",
+          justifyContent: "space-between",
+          padding: "20px 28px",
+          backgroundColor: COLORS.surface,
+          borderBottom: `2px solid ${COLORS.border}`,
+        }}
+      >
+        <div style={{ display: "flex", gap: 12 }}>
+          {[COLORS.magenta, COLORS.amber, COLORS.green].map((c) => (
+            <span key={c} style={{ width: 18, height: 18, borderRadius: 9, backgroundColor: c }} />
+          ))}
         </div>
-        <div className="flex items-center gap-2 text-xs font-mono text-[#8B949E]">
-          <Cpu className="w-3.5 h-3.5 text-[#00F0FF]" />
+        <div style={{ display: "flex", alignItems: "center", gap: 10, fontSize: TYPE.label, color: COLORS.muted }}>
+          <Cpu size={TYPE.label} color={COLORS.cyan} />
           <span>{title}</span>
         </div>
-        <div className="w-12" />
+        <div style={{ width: 66 }} />
       </div>
 
-      {/* Optional real capture template */}
       {screenshotFile ? (
-        <div className="border-b border-[#30363D] bg-[#0D1117]">
-          <Img
-            src={staticFile(`templates/${screenshotFile}`)}
-            className="w-full h-auto object-cover"
-          />
-        </div>
+        <Img src={staticFile(`templates/${screenshotFile}`)} style={{ width: "100%", height: "auto", display: "block" }} />
       ) : null}
 
-      {/* Code editor pane */}
-      <div className="p-5 border-b border-[#30363D]">
-        <div className="flex items-center gap-2 mb-3 text-xs font-mono text-[#00F0FF]">
-          <Code2 className="w-4 h-4" />
+      <div style={{ padding: 28, borderBottom: `2px solid ${COLORS.border}` }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 16, fontSize: TYPE.label, color: COLORS.cyan }}>
+          <Code2 size={TYPE.label} />
           <span>{filename}</span>
         </div>
-        <pre className="m-0 font-mono text-[20px] leading-[1.55] overflow-hidden">
+        <pre style={{ margin: 0, fontFamily: FONT.mono, fontSize: TYPE.code, lineHeight: 1.5, overflow: "hidden" }}>
           {tokens && tokens.length > 0 ? (
             tokens.map((line, lineIdx) => (
-              <div key={lineIdx} className="whitespace-pre-wrap break-words">
-                <span className="inline-block w-8 select-none text-[#484F58] text-right mr-4">
+              <div key={lineIdx} style={{ whiteSpace: "pre-wrap", wordBreak: "break-word" }}>
+                <span style={{ display: "inline-block", width: 44, textAlign: "right", marginRight: 20, color: COLORS.dim }}>
                   {lineIdx + 1}
                 </span>
                 {line.map((token, tokenIdx) => (
@@ -123,29 +132,22 @@ export const MockWorkspace: React.FC<MockWorkspaceProps> = ({
               </div>
             ))
           ) : (
-            <code className="text-[#E6EDF3]">{code}</code>
+            <code style={{ color: COLORS.text }}>{code}</code>
           )}
         </pre>
       </div>
 
-      {/* Terminal pane */}
-      <div className="p-5 bg-[#090D12]">
-        <div className="flex items-center gap-2 mb-2.5 text-xs font-mono text-[#39FF14]">
-          <TerminalIcon className="w-4 h-4" />
-          <span>bash — motion-studio</span>
+      <div style={{ padding: 28, backgroundColor: COLORS.terminal }}>
+        <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 12, fontSize: TYPE.label, color: COLORS.green }}>
+          <TerminalIcon size={TYPE.label} />
+          <span>bash</span>
         </div>
-        <div className="flex flex-col gap-1.5 font-mono text-[18px] leading-snug">
-          {terminalLines.map((line, idx) => {
-            const isCommand = line.startsWith("$");
-            return (
-              <div
-                key={idx}
-                className={isCommand ? "text-[#00F0FF]" : "text-[#8B949E]"}
-              >
-                {line}
-              </div>
-            );
-          })}
+        <div style={{ display: "flex", flexDirection: "column", gap: 8, fontSize: TYPE.label + 2, lineHeight: 1.35 }}>
+          {terminalLines.map((line, idx) => (
+            <div key={idx} style={{ color: line.startsWith("$") ? COLORS.cyan : COLORS.muted }}>
+              {line}
+            </div>
+          ))}
         </div>
       </div>
     </div>

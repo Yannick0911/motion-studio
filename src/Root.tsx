@@ -1,11 +1,13 @@
 import React from "react";
 import { Composition } from "remotion";
 import "./styles/index.css";
-import { MainVertical } from "./compositions/MainVertical";
-
-export const VIDEO_FPS = 60;
-export const VIDEO_WIDTH = 1080;
-export const VIDEO_HEIGHT = 1920;
+import "./design/fonts";
+import { VIDEO } from "./design/tokens";
+import {
+  MainVertical,
+  calculateMainVerticalMetadata,
+  mainVerticalDefaults,
+} from "./compositions/MainVertical";
 
 export const RemotionRoot: React.FC = () => {
   return (
@@ -13,10 +15,12 @@ export const RemotionRoot: React.FC = () => {
       <Composition
         id="MainVertical"
         component={MainVertical}
-        durationInFrames={VIDEO_FPS * 10}
-        fps={VIDEO_FPS}
-        width={VIDEO_WIDTH}
-        height={VIDEO_HEIGHT}
+        durationInFrames={VIDEO.fps * 10}
+        fps={VIDEO.fps}
+        width={VIDEO.width}
+        height={VIDEO.height}
+        defaultProps={mainVerticalDefaults}
+        calculateMetadata={calculateMainVerticalMetadata}
       />
     </>
   );
