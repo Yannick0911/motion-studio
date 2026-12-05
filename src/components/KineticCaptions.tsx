@@ -67,7 +67,7 @@ export const KineticCaptions: React.FC<KineticCaptionsProps> = ({
           transform: `scale(${scale})`,
           padding: "14px 28px",
           borderRadius: 24,
-          backgroundColor: "rgba(13, 17, 23, 0.82)",
+          backgroundColor: "rgba(5, 7, 10, 0.82)",
           border: `2px solid ${COLORS.border}`,
           boxShadow: "0 16px 40px rgba(0, 0, 0, 0.55)",
           whiteSpace: "pre-wrap",

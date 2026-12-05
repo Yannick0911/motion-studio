@@ -20,7 +20,7 @@ hits=$(grep -nE '\b(setTimeout|setInterval|requestAnimationFrame)\b|Math\.random
 [[ -n "$hits" ]] && report "no-timers / no-Math.random (use random(seed) from remotion)" "$hits"
 
 HEX_FILES=$(echo "$SRC_FILES" | grep -vE '^src/design/tokens\.ts$|^src/styles/index\.css$')
-hits=$(grep -nEi '#(0D1117|161B22|30363D|00F0FF|39FF14|FF2E97|FFB800|090D12|E6EDF3|8B949E|484F58|F0F6FC)\b' $HEX_FILES 2>/dev/null)
+hits=$(grep -nEi '#(05070A|D32429|0D1117|161B22|30363D|00F0FF|39FF14|FF2E97|FFB800|090D12|E6EDF3|8B949E|484F58|F0F6FC)\b' $HEX_FILES 2>/dev/null)
 [[ -n "$hits" ]] && report "no-hardcoded-charter-hex (import COLORS from src/design/tokens.ts)" "$hits"
 
 if [[ $fail -eq 0 ]]; then echo "check_rules: OK ($(echo "$SRC_FILES" | wc -l) files)"; fi

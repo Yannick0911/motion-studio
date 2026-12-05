@@ -32,7 +32,7 @@ export const safeZoneStyle: CSSProperties = {
 };
 
 export const COLORS = {
-  bg: "#0D1117",
+  bg: "#05070A",
   surface: "#161B22",
   terminal: "#090D12",
   border: "#30363D",
@@ -44,11 +44,17 @@ export const COLORS = {
   green: "#39FF14",
   magenta: "#FF2E97",
   amber: "#FFB800",
+  /** Single text accent of the v2 style (annotations, hand-drawn circles). */
+  accent: "#D32429",
 } as const;
 
 /** Canvas px. A 1080px canvas shows at ~0.36pt/px on a phone: never go below these. */
 export const TYPE = {
   hook: 96,
+  /** v2 kinetic keyword, about 5.6 % of the canvas height. */
+  keyword: 108,
+  /** v2 red annotation, about 3.3 % of the canvas height. */
+  annotation: 64,
   title: 72,
   caption: 68,
   body: 44,
@@ -67,10 +73,12 @@ export const EASE = {
   out: Easing.bezier(0.16, 1, 0.3, 1),
   inOut: Easing.bezier(0.65, 0, 0.35, 1),
   anticipate: Easing.bezier(0.36, 0, 0.66, -0.56),
+  /** Whip easing: abrupt start, soft landing. */
+  whip: Easing.bezier(0.7, 0, 0.2, 1),
 } as const;
 
 /** Standard durations, fps independent. */
-export const DUR_MS = { xs: 100, s: 200, m: 300, l: 500, xl: 800 } as const;
+export const DUR_MS = { xs: 100, s: 200, m: 300, l: 500, xl: 800, whip: 270 } as const;
 
 export function framesFor(ms: number, fps: number = VIDEO.fps): number {
   return Math.max(1, Math.round((ms / 1000) * fps));

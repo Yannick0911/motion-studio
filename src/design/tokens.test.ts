@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { COLORS, DUR_MS, SAFE_ZONE, TYPE, VIDEO, framesFor, safeZoneStyle } from "./tokens";
+import { COLORS, DUR_MS, EASE, SAFE_ZONE, TYPE, VIDEO, framesFor, safeZoneStyle } from "./tokens";
 
 describe("VIDEO", () => {
   it("is 1080x1920 at 30 fps", () => {
@@ -35,6 +35,10 @@ describe("TYPE (phone legibility)", () => {
     expect(pt(TYPE.code)).toBeGreaterThanOrEqual(12);
     expect(pt(TYPE.label)).toBeGreaterThanOrEqual(10);
   });
+  it("keeps v2 keywords >= 38pt and annotations >= 23pt", () => {
+    expect(pt(TYPE.keyword)).toBeGreaterThanOrEqual(38);
+    expect(pt(TYPE.annotation)).toBeGreaterThanOrEqual(23);
+  });
   it("keeps captions >= 23pt and hooks >= 32pt", () => {
     expect(pt(TYPE.caption)).toBeGreaterThanOrEqual(23);
     expect(pt(TYPE.hook)).toBeGreaterThanOrEqual(32);
@@ -46,6 +50,12 @@ describe("framesFor / DUR_MS", () => {
     expect(framesFor(1000)).toBe(30);
     expect(framesFor(DUR_MS.s)).toBe(6);
   });
+  it("has a whip transition of 8 frames and a whip easing", () => {
+    expect(DUR_MS.whip).toBe(270);
+    expect(framesFor(DUR_MS.whip)).toBe(8);
+    expect(EASE.whip(0)).toBeCloseTo(0, 5);
+    expect(EASE.whip(1)).toBeCloseTo(1, 5);
+  });
   it("never returns less than 1 frame", () => {
     expect(framesFor(1)).toBe(1);
   });
@@ -53,8 +63,11 @@ describe("framesFor / DUR_MS", () => {
 
 describe("COLORS", () => {
   it("holds the charter palette", () => {
-    expect(COLORS.bg).toBe("#0D1117");
+    expect(COLORS.bg).toBe("#05070A");
     expect(COLORS.cyan).toBe("#00F0FF");
+  });
+  it("has one red accent for annotations", () => {
+    expect(COLORS.accent).toBe("#D32429");
   });
 });
 
@@ -62,6 +75,6 @@ import { rgba } from "./tokens";
 describe("rgba", () => {
   it("converts #RRGGBB + alpha to an rgba() string", () => {
     expect(rgba("#00F0FF", 0.5)).toBe("rgba(0, 240, 255, 0.5)");
-    expect(rgba(COLORS.bg, 1)).toBe("rgba(13, 17, 23, 1)");
+    expect(rgba(COLORS.bg, 1)).toBe("rgba(5, 7, 10, 1)");
   });
 });
