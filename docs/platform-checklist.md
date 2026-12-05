@@ -14,10 +14,12 @@ Les marges de la safe zone viennent de sources tierces (voir `SAFE_ZONE` dans `s
 | 3,4 | Hook | Annotation rouge « faux » visible, ver entier à l'écran |
 | 6,5 | Portrait | « eau douce » et « ver plat » lisibles ; échelle « mm / cm » visible, non masquée par la légende |
 | 14,5 | Régénération | Les 3 vers et le titre « 3 vers complets » visibles |
-| 19,5 | Régénération | « 1/279 » encerclé, non recouvert par la légende du bas |
+| 20,5 | Régénération | « 1/279 » encerclé, non recouvert par la légende du bas |
 | 23,0 | Obstacle | « COMMENT ? » en bas, non masqué par la barre de son |
-| 27,5 | Néoblastes | Les 2 annotations rouges lisibles, pas sous les boutons à droite |
-| 32,5 | Anatomie | « 2 lobes », « ocelles », « pharynx » lisibles |
+| 28,0 | Néoblastes | Les 2 annotations rouges lisibles, pas sous les boutons à droite |
+| 29,8 | Anatomie | Annotation « 2 lobes » lisible |
+| 31,5 | Anatomie | Annotation « ocelles » lisible, sous le bouton de droite ? |
+| 32,8 | Anatomie | Annotation « pharynx » lisible |
 | 36,5 | Anatomie | « Ni cœur ni poumons » non coupé à droite |
 | 40,3 | Appel à l'action | Bouton « S'ABONNER » non recouvert par la légende ou par le bouton de partage |
 
@@ -25,4 +27,4 @@ Les marges de la safe zone viennent de sources tierces (voir `SAFE_ZONE` dans `s
 4. Écouter la vidéo en entier avec le son du téléphone : voix de synthèse compréhensible, musique qui baisse sous la voix, aucun claquement de SFX trop fort.
 
 ## Résultat à me renvoyer
-Les 10 captures par plateforme, plus les cas « masqué ». Je corrigerai `SAFE_ZONE` dans `src/design/tokens.ts` si une marge est insuffisante.
+Les 12 captures par plateforme, plus les cas « masqué ». Je corrigerai `SAFE_ZONE` dans `src/design/tokens.ts` si une marge est insuffisante.
