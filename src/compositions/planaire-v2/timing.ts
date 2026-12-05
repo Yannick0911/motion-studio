@@ -23,3 +23,14 @@ export function handPath(cx: number, cy: number, rx: number, ry: number, seed: n
 export function wordsInRange(captions: Caption[], fromMs: number, toMs: number): Caption[] {
   return captions.filter((c) => c.startMs >= fromMs && c.startMs < toMs);
 }
+
+const normWord = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}'-]/gu, "");
+
+/** Absolute start frame of the nth occurrence of `word` inside [fromFrame, toFrame), or null. */
+export function findWordFrame(captions: Caption[], word: string, fromFrame: number, toFrame: number, fps: number, nth = 0): number | null {
+  const target = normWord(word);
+  const hits = captions
+    .map((c) => ({ w: normWord(c.text), f: Math.round((c.startMs / 1000) * fps) }))
+    .filter((c) => c.w === target && c.f >= fromFrame && c.f < toFrame);
+  return hits[nth]?.f ?? null;
+}

@@ -1,7 +1,7 @@
 import { describe, expect, it } from "vitest";
 import type { Caption } from "@remotion/captions";
 import { sceneStarts, totalDuration } from "../../utils/timeline";
-import { handPath, sceneFramesFromSlots, wordsInRange } from "./timing";
+import { findWordFrame, handPath, sceneFramesFromSlots, wordsInRange } from "./timing";
 
 describe("sceneFramesFromSlots", () => {
   it("adds the transition overlap to every scene except the last", () => {
@@ -31,5 +31,18 @@ describe("wordsInRange", () => {
   it("keeps words whose start is in [from, to)", () => {
     const caps = [w("a", 0), w(" b", 500), w(" c", 1000)];
     expect(wordsInRange(caps, 500, 1000).map((c) => c.text)).toEqual([" b"]);
+  });
+});
+
+describe("findWordFrame", () => {
+  const w = (text: string, startMs: number): Caption => ({ text, startMs, endMs: startMs + 200, timestampMs: startMs + 100, confidence: 1 });
+  const caps = [w("Coupe", 0), w(" ce", 300), w(" deux,", 1000), w(" Deux", 2000)];
+  it("returns the absolute start frame, ignoring case, punctuation and leading space", () => {
+    expect(findWordFrame(caps, "deux", 0, 120, 30)).toBe(30);
+  });
+  it("honours nth and the frame window, and returns null when absent", () => {
+    expect(findWordFrame(caps, "deux", 0, 120, 30, 1)).toBe(60);
+    expect(findWordFrame(caps, "deux", 40, 120, 30)).toBe(60);
+    expect(findWordFrame(caps, "absent", 0, 120, 30)).toBeNull();
   });
 });
