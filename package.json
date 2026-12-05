@@ -1,0 +1,43 @@
+{
+  "name": "motion-studio",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Pipeline Motion Design IA vertical 9:16 60fps (Remotion + HyperFrames + Whisper/Librosa)",
+  "scripts": {
+    "dev": "remotion studio --port 3018",
+    "studio": "remotion studio --port 3018",
+    "build": "CI=1 remotion bundle src/index.ts --out-dir build",
+    "render": "remotion render src/index.ts MainVertical out/video.mp4",
+    "render:still": "remotion still src/index.ts MainVertical out/preview.png --frame=30",
+    "prep-voice": "./scripts/prep_voice.sh",
+    "align": "./scripts/.venv/bin/python scripts/align_subtitles.py",
+    "master": "./scripts/master_export.sh",
+    "typecheck": "tsc --noEmit",
+    "versions": "remotion versions"
+  },
+  "dependencies": {
+    "@remotion/captions": "^4.0.0",
+    "@remotion/cli": "^4.0.0",
+    "@remotion/google-fonts": "4.0.548",
+    "@remotion/media": "4.0.548",
+    "@remotion/media-utils": "^4.0.0",
+    "@remotion/motion-blur": "4.0.548",
+    "@remotion/noise": "4.0.548",
+    "@remotion/paths": "4.0.548",
+    "@remotion/sfx": "4.0.548",
+    "@remotion/shapes": "4.0.548",
+    "@remotion/tailwind-v4": "^4.0.0",
+    "@remotion/transitions": "4.0.548",
+    "lucide-react": "^0.511.0",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "remotion": "^4.0.0",
+    "shiki": "^3.4.0"
+  },
+  "devDependencies": {
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "tailwindcss": "^4.1.0",
+    "typescript": "^5.8.0"
+  }
+}

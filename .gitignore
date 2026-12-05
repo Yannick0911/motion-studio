@@ -1,0 +1,14 @@
+node_modules/
+build
+build/
+out/
+.remotion/
+scripts/.venv/
+scripts/__pycache__/
+*.pyc
+.env
+.env.local
+.DS_Store
+tools/
+qa-screenshots/
+videos/
