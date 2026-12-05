@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
-# Two-pass FFmpeg mastering for TikTok / Instagram Reels / YouTube Shorts
-# Enforces: -14 LUFS integrated loudness, -1.0 dBTP true peak, yuv420p, Rec.709, +faststart, AAC 192k 48kHz
+# Audio mastering for TikTok / Instagram Reels / YouTube Shorts.
+# VIDEO is stream-copied (no second lossy encode: Remotion already encodes once at CRF 15, bt709).
+# AUDIO: 2-pass loudnorm -14 LUFS / -1.0 dBTP, AAC 192k 48 kHz. Output: +faststart.
 # Usage: ./scripts/master_export.sh <input.mp4> [output_master.mp4]
 
 set -euo pipefail
@@ -35,17 +36,13 @@ INPUT_THRESH=$(echo "$STATS_JSON" | jq -r '.input_thresh')
 OFFSET=$(echo "$STATS_JSON" | jq -r '.target_offset')
 
 if [[ -z "$INPUT_I" || "$INPUT_I" == "null" || "$INPUT_I" == "-inf" ]]; then
-  echo "No audible audio track detected (silent video). Applying video mastering only..."
-  ffmpeg -y -hide_banner -i "$INPUT" \
-    -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p \
-    -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
-    -an -movflags +faststart "$OUTPUT"
+  echo "No audible audio track detected (silent video). Copying video only..."
+  ffmpeg -y -hide_banner -i "$INPUT" -c:v copy -an -movflags +faststart "$OUTPUT"
 else
   echo "Measured: I=${INPUT_I} LUFS | TP=${INPUT_TP} dBTP | LRA=${INPUT_LRA} LU"
-  echo "[2/2] Rendering mastered MP4 (Pass 2: -14 LUFS, -1.0 dBTP, yuv420p, Rec.709, +faststart)..."
+  echo "[2/2] Mastering audio (Pass 2: -14 LUFS, -1.0 dBTP), video stream copied, +faststart..."
   ffmpeg -y -hide_banner -i "$INPUT" \
-    -c:v libx264 -preset medium -crf 19 -pix_fmt yuv420p \
-    -colorspace bt709 -color_primaries bt709 -color_trc bt709 \
+    -c:v copy \
     -af "loudnorm=I=-14:TP=-1.0:LRA=11:measured_I=${INPUT_I}:measured_TP=${INPUT_TP}:measured_LRA=${INPUT_LRA}:measured_thresh=${INPUT_THRESH}:offset=${OFFSET}:linear=true:print_format=summary" \
     -c:a aac -b:a 192k -ar 48000 -ac 2 \
     -movflags +faststart "$OUTPUT"
