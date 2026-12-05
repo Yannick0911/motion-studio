@@ -1,0 +1,59 @@
+import { describe, expect, it } from "vitest";
+import { COLORS, DUR_MS, SAFE_ZONE, TYPE, VIDEO, framesFor, safeZoneStyle } from "./tokens";
+
+describe("VIDEO", () => {
+  it("is 1080x1920 at 30 fps", () => {
+    expect(VIDEO).toEqual({ fps: 30, width: 1080, height: 1920 });
+  });
+});
+
+describe("SAFE_ZONE", () => {
+  it("margins + size add up to the full canvas", () => {
+    expect(SAFE_ZONE.left + SAFE_ZONE.width + SAFE_ZONE.right).toBe(VIDEO.width);
+    expect(SAFE_ZONE.top + SAFE_ZONE.height + SAFE_ZONE.bottom).toBe(VIDEO.height);
+  });
+  it("covers the platform overlays: right buttons >= 120px, bottom caption bar >= 310px", () => {
+    expect(SAFE_ZONE.right).toBeGreaterThanOrEqual(120);
+    expect(SAFE_ZONE.bottom).toBeGreaterThanOrEqual(310);
+    expect(SAFE_ZONE.top).toBeGreaterThanOrEqual(0.11 * VIDEO.height);
+  });
+  it("exposes absolute CSS offsets", () => {
+    expect(safeZoneStyle).toMatchObject({
+      position: "absolute",
+      top: SAFE_ZONE.top,
+      bottom: SAFE_ZONE.bottom,
+      left: SAFE_ZONE.left,
+      right: SAFE_ZONE.right,
+    });
+  });
+});
+
+describe("TYPE (phone legibility)", () => {
+  // 1080px canvas shown on ~390pt screen => 0.36 pt per canvas px
+  const pt = (px: number) => px * (390 / 1080);
+  it("keeps code >= 12pt and labels >= 10pt on a phone", () => {
+    expect(pt(TYPE.code)).toBeGreaterThanOrEqual(12);
+    expect(pt(TYPE.label)).toBeGreaterThanOrEqual(10);
+  });
+  it("keeps captions >= 23pt and hooks >= 32pt", () => {
+    expect(pt(TYPE.caption)).toBeGreaterThanOrEqual(23);
+    expect(pt(TYPE.hook)).toBeGreaterThanOrEqual(32);
+  });
+});
+
+describe("framesFor / DUR_MS", () => {
+  it("converts milliseconds to frames at the project fps", () => {
+    expect(framesFor(1000)).toBe(30);
+    expect(framesFor(DUR_MS.s)).toBe(6);
+  });
+  it("never returns less than 1 frame", () => {
+    expect(framesFor(1)).toBe(1);
+  });
+});
+
+describe("COLORS", () => {
+  it("holds the charter palette", () => {
+    expect(COLORS.bg).toBe("#0D1117");
+    expect(COLORS.cyan).toBe("#00F0FF");
+  });
+});

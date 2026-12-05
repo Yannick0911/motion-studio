@@ -1,38 +1,35 @@
-import { spring, type SpringConfig } from "remotion";
+import { spring } from "remotion";
+import { SAFE_ZONE, SPRING } from "../design/tokens";
 
-export const SAFE_ZONE = {
-  width: 900,
-  height: 1500,
-  marginX: 90,
-  marginY: 210,
-} as const;
-
-export const SPRING_PRESETS: Record<string, Partial<SpringConfig>> = {
-  snappy: { damping: 20, stiffness: 240, mass: 0.8 },
-  smooth: { damping: 24, stiffness: 140, mass: 1.0 },
-  punchy: { damping: 14, stiffness: 280, mass: 0.7 },
-};
+// Backwards-compatible re-exports: values now live in src/design/tokens.ts
+export { SAFE_ZONE };
+export const SPRING_PRESETS = SPRING;
 
 export function useSnappySpring(
   frame: number,
   fps: number,
   delayFrames = 0,
-  preset: keyof typeof SPRING_PRESETS = "snappy"
+  preset: keyof typeof SPRING = "snappy"
 ): number {
   return spring({
     frame: Math.max(0, frame - delayFrames),
     fps,
-    config: SPRING_PRESETS[preset],
+    config: SPRING[preset],
   });
 }
 
-export function isBeatFrame(
-  frame: number,
-  fps: number,
-  beatTimestampsSec: number[],
-  toleranceFrames = 2
-): boolean {
+/** Frames elapsed since the last beat (Infinity before the first beat / without beats). */
+export function framesSinceLastBeat(frame: number, fps: number, beatTimestampsSec: number[]): number {
   const currentSec = frame / fps;
-  const tolSec = toleranceFrames / fps;
-  return beatTimestampsSec.some((t) => Math.abs(currentSec - t) <= tolSec);
+  let last = -Infinity;
+  for (const t of beatTimestampsSec) {
+    if (t <= currentSec + 1e-9 && t > last) last = t;
+  }
+  if (last === -Infinity) return Infinity;
+  return Math.round((currentSec - last) * fps);
+}
+
+/** Delay in frames of item `index` in a staggered entrance. */
+export function stagger(index: number, stepFrames: number, startFrames = 0): number {
+  return startFrames + index * stepFrames;
 }

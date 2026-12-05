@@ -1,0 +1,77 @@
+/**
+ * Single source of truth for every visual value of Motion Studio.
+ * Docs and agents must REFERENCE this file instead of copying values.
+ */
+import type { CSSProperties } from "react";
+import { Easing, type SpringConfig } from "remotion";
+
+export const VIDEO = { fps: 30, width: 1080, height: 1920 } as const;
+
+/**
+ * Conservative multi-platform safe zone (TikTok, Reels, Shorts), 880x1280.
+ * - top 220: profile/search bar
+ * - bottom 420: caption + sound bar (310-320 typical, up to 420 on boosted content)
+ * - right 140: like/comment/share column (~120 on TikTok)
+ * Third-party measurements, no official pixel spec: validate with a draft upload.
+ */
+export const SAFE_ZONE = {
+  top: 220,
+  bottom: 420,
+  left: 60,
+  right: 140,
+  width: 880,
+  height: 1280,
+} as const;
+
+export const safeZoneStyle: CSSProperties = {
+  position: "absolute",
+  top: SAFE_ZONE.top,
+  bottom: SAFE_ZONE.bottom,
+  left: SAFE_ZONE.left,
+  right: SAFE_ZONE.right,
+};
+
+export const COLORS = {
+  bg: "#0D1117",
+  surface: "#161B22",
+  terminal: "#090D12",
+  border: "#30363D",
+  text: "#E6EDF3",
+  textStrong: "#F0F6FC",
+  muted: "#8B949E",
+  dim: "#484F58",
+  cyan: "#00F0FF",
+  green: "#39FF14",
+  magenta: "#FF2E97",
+  amber: "#FFB800",
+} as const;
+
+/** Canvas px. A 1080px canvas shows at ~0.36pt/px on a phone: never go below these. */
+export const TYPE = {
+  hook: 96,
+  title: 72,
+  caption: 68,
+  body: 44,
+  code: 34,
+  label: 28,
+} as const;
+
+export const SPRING: Record<"snappy" | "smooth" | "punchy" | "gentle", Partial<SpringConfig>> = {
+  snappy: { damping: 20, stiffness: 240, mass: 0.8 },
+  smooth: { damping: 24, stiffness: 140, mass: 1.0 },
+  punchy: { damping: 14, stiffness: 280, mass: 0.7 },
+  gentle: { damping: 30, stiffness: 90, mass: 1.2 },
+};
+
+export const EASE = {
+  out: Easing.bezier(0.16, 1, 0.3, 1),
+  inOut: Easing.bezier(0.65, 0, 0.35, 1),
+  anticipate: Easing.bezier(0.36, 0, 0.66, -0.56),
+} as const;
+
+/** Standard durations, fps independent. */
+export const DUR_MS = { xs: 100, s: 200, m: 300, l: 500, xl: 800 } as const;
+
+export function framesFor(ms: number, fps: number = VIDEO.fps): number {
+  return Math.max(1, Math.round((ms / 1000) * fps));
+}
