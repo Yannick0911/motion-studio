@@ -194,3 +194,46 @@ Incertitudes de ces règles : les règles 1 et 8 dépendent de la lecture visuel
 - Toute marque ou interface d'application visible.
 
 On reprend : le rythme de montage (plans de 2 à 3 s), le principe du texte cinétique mot à mot, l'annotation rouge avec cercle manuscrit, la palette noir, blanc, un accent rouge, la structure accroche / étapes / faux obstacle / chute / appel à l'action, et la densité de voix.
+
+## 10. Lecture image par image (ajout de la refonte)
+
+Les 1526 images (25 i/s) ont été extraites (`out/inspiration/all/`) et lues sur 16 planches de 100 images numérotées (`out/inspiration/ff/ff_*.png`). Pour chaque image, j'ai aussi mesuré la différence moyenne avec l'image précédente (`out/inspiration/ff/metrics.json`).
+
+### Cadence
+
+| Mesure | Valeur |
+|---|---|
+| Grands mouvements (différence d'image supérieure ou égale à 4 sur plusieurs images) | 50 en 61 s, soit **un toutes les 1,2 s** |
+| Images où quelque chose change (différence supérieure ou égale à 0,8) | 57 % |
+| Plus long passage immobile | 63 images (2,5 s), sur les plans de formule ; ailleurs moins de 1 s |
+| Moments sans mouvement du tout | aucun hors du plan final : un mot, une lettre, une annotation ou un léger zoom bouge en permanence |
+
+### Gestes mesurés
+
+| Geste | Durée mesurée | Exemples (temps de la référence) |
+|---|---|---|
+| Entrée d'un sujet détouré, avec flou de mouvement et forte décélération | 5 à 10 images (0,2 à 0,4 s) | main et téléphone par le bas 0,04 à 0,44 s ; personnage par le bas 20,84 à 21,08 s ; téléphone par le bas 18,96 à 19,16 s ; formule par le haut 25,72 à 25,92 s |
+| Sortie (whip) avec flou directionnel | 3 à 5 images (0,12 à 0,2 s) | satellite vers la gauche 7,68 à 7,80 s ; texte vers le haut 23,72 à 23,84 s |
+| Arrivée « de loin » (zoom de très petit à plein cadre) | 6 images | satellite 9,40 à 9,60 s |
+| Transition en zoom radial flou | 3 à 4 images | vers l'horloge 12,64 à 12,76 s |
+| Texte tapé lettre par lettre, calé sur la voix | 18 à 33 caractères par seconde (médiane environ 25) | « position » 11,12 à 11,44 s ; « horloge atomique » 12,96 à 13,84 s ; « 299 792 km/s » 24,24 à 24,60 s |
+| Annotation rouge | le trait se dessine d'abord (environ 3 images), puis le texte se tape | « vitesse du signal » 25,9 s ; « distance du téléphone » 28,9 s |
+| Cercle rouge tracé à la main | 5 à 7 images | « = x km » 32,28 à 32,44 s ; « Δt » 47,00 à 47,24 s |
+| Question en majuscules | un mot qui apparaît d'un coup toutes les 4 à 6 images, point d'interrogation rouge tracé puis transformé en épingle (pop de 3 images) | 7,88 à 8,84 s |
+| Zoom avant continu pendant un plan | environ 4 % par seconde | formule 28,8 à 31,9 s ; satellite 9,6 à 11 s |
+| Recadrage en cours de plan | rotation ou zoom de 10 à 15 % en environ 8 images | satellite 11,6 s ; carte 36 s |
+| Halo | lueur blanche douce autour des détourages, lueur rouge autour des annotations | tous les plans |
+
+Ces valeurs sont devenues `MOTION` dans `src/design/tokens.ts` (entrée 300 ms, sortie 170 ms, tracé 240 ms, 24 caractères par seconde, zoom avant 4 % par seconde). Les tests de `src/design/tokens.test.ts` et `src/compositions/planaire-v2/script.test.ts` les vérifient.
+
+### Comparaison avec la v2 refaite (même mesure, sur `out/planaire_v2_master.mp4`)
+
+| Mesure | Référence | Planaire v2 |
+|---|---|---|
+| Durée | 61,0 s | 47,5 s |
+| Plans | 21, 2,6 s en moyenne | 24, 2,0 s en moyenne |
+| Grands mouvements | un toutes les 1,22 s | un toutes les 1,44 s |
+| Images où quelque chose change | 57 % | 37 % |
+| Plus long passage immobile (hors plan final) | 2,5 s | 2,0 s |
+
+Écart restant : la v2 coupe plus souvent, mais bouge moins à l'intérieur d'un plan. Ses sujets sont des photos fixes, alors que la référence utilise des vidéos et des personnages animés. Piste : animer davantage les photos (léger déplacement, ondulation du ver) ou ajouter des recadrages en cours de plan (aujourd'hui sur 2 plans).
