@@ -21,6 +21,7 @@
     "verify": "npm run typecheck && npm run lint && npm run check:rules && npm run test && npm run render:still",
     "versions": "remotion versions",
     "voice:planaire": "./scripts/.venv/bin/python scripts/voice_planaire_v2.py",
+    "assets:planaire": "./scripts/.venv/bin/python scripts/fetch_planaire_assets.py",
     "demo:assets": "./scripts/.venv/bin/python scripts/synth_demo_audio.py",
     "render:planaire": "remotion render src/index.ts Planaire out/planaire.mp4"
   },
