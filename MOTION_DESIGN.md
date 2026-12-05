@@ -1,41 +1,44 @@
 # MOTION_DESIGN.md - Charte Technique Motion Studio
 
-## 1. Canvas & Cadence
-- **Format** : Vertical 9:16 (`1080 × 1920 px`)
-- **Framerate** : `60 fps` strict (aucun compromis à 30 fps pour les animations UI)
-- **Safe Zone** : `900 × 1500 px` centrée (`marginX: 90px`, `marginY: 210px`) afin de rester lisible hors overlays TikTok, Reels et YouTube Shorts (top 14 %, bottom 20 %).
+> **Source de vérité des valeurs : `src/design/tokens.ts`** (couleurs, safe zone, échelle typographique, springs, easings, durées).
+> Ce document explique les règles ; il ne recopie pas les valeurs. Si tu modifies une valeur, modifie `tokens.ts` et ses tests.
 
-## 2. Identité Visuelle & UI
-- **Dark Mode Absolu** : Fond principal `#0D1117`, surfaces `#161B22`, bordures `#30363D`.
-- **Palette Néon** :
-  - Cyan : `#00F0FF`
-  - Vert : `#39FF14`
-  - Magenta : `#FF2E97`
-  - Ambre : `#FFB800`
-- **Typographie** : Chargée de manière déterministe via `@remotion/google-fonts` (`Space Grotesk`, `Inter`, `JetBrains Mono`) pour éviter tout FOUT/clignotement au rendu.
-- **Zéro Émoji Unicode Natif** : Interdiction stricte d'injecter des émojis Unicode dans les composants UI. Utiliser exclusivement des icônes vectorielles `lucide-react` ou des SVG dédiés (`@remotion/shapes`, `@remotion/paths`).
-- **Coloration Syntaxique** : `shiki` avec thème `github-dark-default` synchronisé via `delayRender()` / `continueRender()`.
+## 1. Canvas, cadence, safe zone
+- **Format** : vertical 9:16, `1080 x 1920`, **30 fps** (`VIDEO` dans `tokens.ts`). Le 60 fps a été écarté : coût de rendu x2 pour un gain peu visible après recompression par les plateformes.
+- **Safe zone** (`SAFE_ZONE`) : zone utile **880 x 1280** (marges haut 220, bas 420, gauche 60, droite 140). Elle évite la barre de profil (haut), la légende et le son (bas), la colonne de boutons (droite).
+  - Les chiffres viennent de relevés tiers (TikTok, Reels, Shorts), pas d'une spec officielle : valider avec un brouillon par plateforme avant de les figer.
+  - Placer le contenu avec `safeZoneStyle` (jamais avec des `px` en dur mesurés depuis le canvas).
+  - `<SafeZoneOverlay />` affiche les zones mortes dans le Studio ; en QA : `--props='{"showSafeZone":true}'`.
 
-## 3. Règles Physiques d'Animation (Remotion)
-- **Pilotage par Frame Obligatoire** : Toute animation doit dériver de `useCurrentFrame()` combiné à `spring()`, `interpolate()`, ou `@remotion/noise` (`noise2D`/`noise3D` pour un mouvement organique déterministe).
-- **CSS Asynchrone Banni** : Aucun `transition-*`, `animate-*`, `@keyframes` ou `setTimeout`/`requestAnimationFrame` dans les compositions. Les rendus headless frame-par-frame cassent avec le CSS asynchrone.
-- **Transitions de Scènes** : Utiliser `<TransitionSeries>` de `@remotion/transitions` (`slide`, `wipe`, `fade`, `springTiming`) plutôt que des cuts manuels complexes.
-- **Presets `spring()`** (définis dans `src/utils/motion.ts`) :
-  - `snappy`: `{ damping: 20, stiffness: 240, mass: 0.8 }`
-  - `smooth`: `{ damping: 24, stiffness: 140, mass: 1.0 }`
-  - `punchy`: `{ damping: 14, stiffness: 280, mass: 0.7 }`
+## 2. Lisibilité sur téléphone
+Une vidéo de 1080 px s'affiche à ~0,36 pt par pixel de canvas. Minimum imposé par les tests (`TYPE`) : hook 96, titre 72, sous-titres 68, corps 44, **code 34**, labels 28.
+- Code affiché : lignes **courtes (~36 caractères), 6 à 10 lignes**. On réécrit le code pour l'écran, on ne colle pas du vrai code.
 
-## 4. Audio, Sous-Titres & Mastering
-- **Nettoyage Voix-Off** : `npm run prep-voice -- <raw_voice>` (filtre passe-haut 80 Hz, compression douce, normalisation `-16 LUFS`, WAV 48 kHz).
-- **Alignement Forcé** : `npm run align -- --audio public/inputs/voice.wav --script public/inputs/script.txt --output public/inputs/subtitles.json` pour aligner les mots exacts (Nouchi / termes techniques) sans hallucination.
-- **Sous-Titres Kinétiques** : Composant prêt à l'emploi `src/components/KineticCaptions.tsx` (`@remotion/captions`).
-- **Beat Sync** : Passer `--music <piste.mp3>` au script d'alignement pour extraire les beats via `librosa` et caler les transitions avec `isBeatFrame()`.
-- **Sound Design** :
-  - `@remotion/sfx` : SFX CC0 intégrés et normalisés (`whoosh`, `whip`, `mouseClick`, `switch`, etc.) utilisables immédiatement.
-  - `public/sounds/sfx/` : clics mécaniques, whoosh, alertes erreurs custom.
-  - `public/sounds/memes/` : soundboard Nouchi / punchlines.
-- **Mastering Export Social** : `npm run master -- out/video.mp4` applique un FFmpeg 2 passes (`-14 LUFS`, `-1.0 dBTP`, `yuv420p`, Rec.709, `+faststart`, AAC 192k 48 kHz) pour éviter la dégradation sur TikTok / Reels / Shorts.
+## 3. Identité visuelle
+- Dark mode, palette néon : voir `COLORS`. **Aucun hex de la charte en dur hors de `tokens.ts` et `src/styles/index.css`** (`npm run check:rules`).
+- Polices **auto-hébergées** (`public/fonts/`, SIL OFL, sous-ensemble latin) et chargées par `src/design/fonts.ts` : rendu hors ligne et reproductible (aucun réseau ni TLS requis). Ajouter une graisse = `scripts/sync_fonts.sh`.
+- **Zéro emoji Unicode** dans `src/` : `lucide-react`, SVG, `@remotion/shapes`, `@remotion/paths`.
+- Coloration syntaxique : `shiki` allégé (moteur regex JS, 4 langages) dans `MockWorkspace`, avec `useDelayRender()`.
 
-## 5. Performance Matérielle & Ports (Ubuntu / 8 Go RAM)
-- **Concurrency** : Fixée à `2` dans `remotion.config.ts` (`Config.setConcurrency(2)`) et format JPEG (`yuv420p`) pour éviter tout OOM/swap sur 7,4 Go RAM. Passer `--concurrency=1` pour les scènes 3D/Shiki très lourdes.
-- **Remotion Studio** : Port `3018` (`npm run studio`), conforme au registre `~/dev/PORTS.md`.
+## 4. Règles d'animation
+- Tout dérive de `useCurrentFrame()` via `spring()`, `interpolate()`, `@remotion/noise` ou `random("seed")`.
+- Interdits (vérifiés par ESLint et `check_rules.sh`) : `transition-*`, `animate-*`, `@keyframes`, `setTimeout`, `setInterval`, `requestAnimationFrame`, `Math.random`.
+- Scènes enchaînées avec `<TransitionSeries>` ; `sceneStarts()` / `totalDuration()` (`src/utils/timeline.ts`) donnent les débuts absolus (les transitions se chevauchent).
+- Pièges déjà rencontrés :
+  - `interpolate()` avec `extrapolateLeft: "clamp"` renvoie la **première valeur de sortie avant le début** : pour un flash, garder `frame < start ? 0 : ...`.
+  - Les props de composition doivent être des `type`, pas des `interface`.
+  - Un `<Planarian>`/SVG clippé laisse une couture : afficher le ver entier avant une coupe, les fragments après.
+- Presets : `SPRING` (`snappy`, `smooth`, `punchy`, `gentle`), `EASE`, `DUR_MS` + `framesFor(ms)` (indépendants du fps), `stagger()`, `beatPulse()` / `framesSinceLastBeat()` pour la synchro musicale.
+
+## 5. Audio, sous-titres, mastering
+- **Voix-off** : `npm run prep-voice -- <brut>` → débruitage **DeepFilterNet** (binaire `tools/bin/deep-filter`, installé par `scripts/install_deepfilter.sh`, sans PyTorch ; repli `afftdn` ; `DENOISE=none|afftdn|deepfilter`), passe-haut 80 Hz, de-esser, compression douce, **loudnorm 2 passes à -16 LUFS**, WAV 48 kHz mono.
+- **Alignement** : `npm run align -- --audio ... --script ... --output ...` (faster-whisper + difflib sur le script). Les mots interpolés ont `confidence: 0` et sont listés dans `meta.needsReview` : à vérifier dans le Studio. `--model large-v3-turbo` pour tester un modèle plus précis.
+- **Sans voix-off** : `captionsFromLines()` fabrique les sous-titres depuis des lignes minutées (démo Planaire).
+- **Sous-titres** : `KineticCaptions` se cale sur `SAFE_ZONE` (jamais sur le canvas). Chaque mot doit avoir un espace initial (sauf le tout premier) sinon il est soudé au précédent.
+- **Musique** : `AudioMix` + `duckingVolume()` baisse la musique pendant la parole (déterministe, testé).
+- **Rendu** : `remotion.config.ts` encode **une seule fois** en H.264 (JPEG 95, CRF 15, preset slow, bt709). `npm run master` ne retraite que l'audio (loudnorm 2 passes à -14 LUFS, AAC 192k) et **copie la vidéo**.
+
+## 6. Performance (8 Go de RAM)
+- `REMOTION_CONCURRENCY` (défaut 2). `--concurrency=1` pour les scènes lourdes. Mesurer une fois : `npx remotion benchmark`.
+- Garder `setCachingEnabled(false)` tant que le crash `WasmHash` n'est pas écarté sur ta machine.
+- Surveiller le disque : `npm run clean` supprime `out/`, `build/`, `.remotion/`.

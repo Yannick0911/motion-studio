@@ -1,126 +1,63 @@
 ---
 name: motion-studio
-description: Master workflow, architecture, visual/motion rules, and audio/video production commands for the Motion Studio vertical 9:16 60fps pipeline (/home/sycy0911/dev/motion-studio). Read this first before planning, coding, aligning audio, previewing, or rendering any video in Motion Studio.
+description: Workflow maître, architecture et règles du pipeline vidéo vertical 9:16 30 fps Motion Studio (Remotion). À lire avant de planifier, coder, aligner l'audio, prévisualiser ou rendre une vidéo dans ce dépôt.
 ---
 
-# Motion Studio - Master Production Skill
+# Motion Studio - Skill de production
 
-You are working in **`/home/sycy0911/dev/motion-studio`**, an AI-automated **9:16 vertical short-form video pipeline** (`1080×1920`, `60 fps`) designed for TikTok, Instagram Reels, and YouTube Shorts (tech, dev, code demos, Nouchi storytelling, and punchy motion design).
+Pipeline **9:16 vertical, 1080x1920, 30 fps** pour TikTok, Reels et Shorts. Chemins **relatifs à la racine du dépôt**.
+Les valeurs (couleurs, safe zone, tailles, springs) sont dans **`src/design/tokens.ts`** : les référencer, jamais les recopier.
 
-Every model and agent working in this repository **must** follow these rules, paths, and commands strictly.
+## 1. Règles non négociables
+1. Contenu dans `SAFE_ZONE` (880x1280) avec `safeZoneStyle`. Les sous-titres aussi (`KineticCaptions`).
+2. Tailles minimales `TYPE` (lisibilité téléphone) ; code affiché : ~36 caractères par ligne, 6 à 10 lignes.
+3. Mouvement 100 % piloté par la frame (`spring`, `interpolate`, `@remotion/noise`, `random("seed")`). Interdits : CSS `transition-*`/`animate-*`/`@keyframes`, `setTimeout`, `setInterval`, `requestAnimationFrame`, `Math.random`.
+4. Zéro emoji Unicode dans `src/`.
+5. Couleurs : `COLORS` ; polices : `src/design/fonts.ts` (auto-hébergées dans `public/fonts/`).
+6. Python via `scripts/.venv/bin/python`.
+7. Ne pas modifier `remotion.config.ts` (bt709, JPEG 95, CRF 15, slow) sans raison mesurée.
 
----
-
-## 1. Non-Negotiable Technical & Visual Rules
-
-1. **Canvas & Safe Zone**:
-   - Format: `1080 × 1920 px` (`9:16`), **`60 fps` strict** (`src/Root.tsx`).
-   - Centered Safe Zone: `900 × 1500 px` (`SAFE_ZONE` in `src/utils/motion.ts` - `marginX: 90px`, `marginY: 210px`). Keep all critical text, captions, and UI out of the top 14% and bottom 20% social platform overlays.
-2. **Dark Mode & Neon Identity** (`src/styles/index.css`):
-   - Background: `#0D1117` | Surface: `#161B22` | Border: `#30363D`
-   - Neon Accents: Cyan `#00F0FF` | Green `#39FF14` | Magenta `#FF2E97` | Amber `#FFB800`
-3. **Zero Native Unicode Emojis in `src/`**:
-   - **Never** insert Unicode emojis in React/Remotion components.
-   - Use **`lucide-react`**, **`@remotion/shapes`**, **`@remotion/paths`**, or custom inline SVG exclusively.
-4. **Deterministic Frame-Driven Motion Only**:
-   - All animations **must** derive from `useCurrentFrame()` with `spring()`, `interpolate()`, `<TransitionSeries>` (`@remotion/transitions`), or `@remotion/noise` (`noise2D`/`noise3D`).
-   - **Forbidden**: CSS `transition-*`, `animate-*`, `@keyframes`, `setTimeout`, `setInterval`, `requestAnimationFrame`, or unseeded `Math.random()`.
-   - Use the shared presets in `src/utils/motion.ts`:
-     - `snappy`: `{ damping: 20, stiffness: 240, mass: 0.8 }`
-     - `smooth`: `{ damping: 24, stiffness: 140, mass: 1.0 }`
-     - `punchy`: `{ damping: 14, stiffness: 280, mass: 0.7 }`
-5. **Typography & Code Highlighting**:
-   - Load fonts deterministically via `@remotion/google-fonts` (`loadFont()`).
-   - Syntax highlighting uses `shiki` (`github-dark-default`) gated with `delayRender()` / `continueRender()`.
-
----
-
-## 2. Repository Map & Reusable Building Blocks
-
-| Path | Purpose |
+## 2. Carte du dépôt
+| Chemin | Rôle |
 |---|---|
-| `src/Root.tsx` | Registers compositions (`MainVertical`, `1080×1920`, `60 fps`). |
-| `src/compositions/` | Scene & video compositions (modular scenes chained with `<TransitionSeries>`). |
-| `src/components/MockWorkspace.tsx` | Reusable IDE/terminal/screenshot window with Shiki syntax highlighting and `spring()` entrance. |
-| `src/components/KineticCaptions.tsx` | Word-by-word TikTok-style captions consuming `@remotion/captions` JSON (`subtitles.json`). |
-| `src/utils/motion.ts` | `SAFE_ZONE`, `SPRING_PRESETS`, `useSnappySpring()`, `isBeatFrame()`. |
-| `public/inputs/` | `voice.wav`, `script.txt`, `subtitles.json` (generated). |
-| `public/sounds/sfx/` | Custom UI clicks, whooshes, error alerts. |
-| `public/sounds/memes/` | Nouchi soundboard & punchline audio clips. |
-| `public/templates/` | Real Ubuntu / IDE screenshots for `MockWorkspace` (`screenshotFile` prop). |
-| `inspirations/` | Reference clips/GIFs for cloning animations with `reanimate`. |
-| `scripts/` | Python venv (`scripts/.venv`) + `align_subtitles.py`, `prep_voice.sh`, `master_export.sh`. |
+| `src/design/tokens.ts`, `fonts.ts` | Source de vérité visuelle, polices |
+| `src/Root.tsx` | Compositions : `MainVertical` (gabarit tech/voix-off), `Planaire` (démo sans voix) |
+| `src/components/` | `KineticCaptions`, `MockWorkspace`, `AudioMix`, `SafeZoneOverlay` |
+| `src/compositions/planaire/` | Exemple complet : `script.ts` (durées, sous-titres, SFX), `Planarian.tsx`, scènes |
+| `src/utils/` | `motion.ts` (springs, beats, stagger), `audio.ts` (ducking), `timeline.ts`, `planarian.ts` + tests `*.test.ts` |
+| `scripts/` | `prep_voice.sh`, `align_subtitles.py`, `master_export.sh`, `qa_stills.sh`, `check_rules.sh`, `synth_demo_audio.py`, `install_deepfilter.sh` |
+| `public/inputs/` (ignoré) | `voice.wav`, `script.txt`, `subtitles.json` |
+| `public/sounds/` | SFX/memes perso ; `generated/` (ignoré) = audio de démo |
 
----
+## 3. Workflow
+### Étape 0 - Cadrage et storyboard (obligatoire)
+Ne jamais générer une vidéo de 30 à 60 s d'un bloc. Proposer d'abord un storyboard scène par scène : durées en frames, mise en page dans la safe zone, sous-titres, SFX. Attendre la validation avant d'écrire une composition.
 
-## 3. Standard Production Workflow (Step-by-Step)
+### Étape 1 - Voix-off
+`npm run prep-voice -- brut.m4a` → `public/inputs/voice.wav` (DeepFilterNet si `tools/bin/deep-filter` existe : `scripts/install_deepfilter.sh`).
 
-### Step 0 - Storyboard Before Coding (Mandatory)
-- **Never** generate a full 30–60s video blindly in one shot.
-- First propose a **scene-by-scene storyboard** with:
-  - Target duration & frame ranges (60 fps) synced to `voice.wav` / `subtitles.json`
-  - Visual layout per scene (`MockWorkspace`, `KineticCaptions`, custom graphics, or cloned `reanimate` motion)
-  - Audio cues (`@remotion/sfx` whooshes/clicks + `public/sounds/memes/` punchlines)
-- Wait for user sign-off on the storyboard before writing composition code (unless the user explicitly asks to skip confirmation).
+### Étape 2 - Alignement
+`npm run align -- --audio public/inputs/voice.wav --script public/inputs/script.txt --output public/inputs/subtitles.json [--music piste.mp3]`. Vérifier les mots de `meta.needsReview`.
+Sans voix-off : `captionsFromLines()` (voir `src/compositions/planaire/script.ts`).
 
-### Step 1 - Voice-Over Preparation
-Clean, high-pass (`80 Hz`), compress, and normalize raw voice recordings to `-16 LUFS` (`48 kHz` mono WAV):
+### Étape 3 - Composition
+`<TransitionSeries>` pour les scènes ; `AudioMix` pour voix + musique ducking + SFX ; `beatPulse()` pour les accroches rythmiques. Logique pure → test vitest d'abord.
+
+### Étape 4 - Vérification (definition of done)
 ```bash
-npm run prep-voice -- /path/to/raw_voice.m4a
-# Outputs: public/inputs/voice.wav
+npm run verify                 # typecheck + lint + check:rules + tests + still
+npm run qa:stills -- MaComposition   # planche de contrôle avec overlay safe zone (QA_FRAMES="30 90 ..." pour choisir les images)
+```
+Regarder la planche : rien hors safe zone, rien d'illisible.
+
+### Étape 5 - Rendu et mastering
+```bash
+npm run render -- MaComposition out/video.mp4
+npm run master -- out/video.mp4      # audio -14 LUFS, vidéo copiée, +faststart
 ```
 
-### Step 2 - Forced Subtitle & Beat Alignment
-Always run Python scripts via `scripts/.venv/bin/python` (never system `python3`):
-```bash
-npm run align -- \
-  --audio public/inputs/voice.wav \
-  --script public/inputs/script.txt \
-  --output public/inputs/subtitles.json
-# Optional beat detection: add --music public/sounds/bgm.mp3
-```
-- Uses `faster-whisper` (`int8` CPU) + `difflib.SequenceMatcher` forced alignment against `script.txt` so Nouchi slang and technical terms are preserved verbatim.
-- Outputs `@remotion/captions`-compatible JSON ready for `<KineticCaptions />`.
+## 4. Hygiène de session
+Dépôt Git propre avant une tâche agentique ; `git diff` relu en fin de tâche ; un commit par sous-tâche avec un titre clair ; hook secrets : `git config core.hooksPath .githooks` (gitleaks).
 
-### Step 3 - Build Composition & Sound Design
-- Use `<TransitionSeries>` (`@remotion/transitions`) for scene cuts.
-- Use `@remotion/sfx` (`whoosh`, `whip`, `mouseClick`, `switch`, etc.) for built-in CC0 UI/transition SFX, plus `public/sounds/sfx/` and `public/sounds/memes/`.
-- Use `isBeatFrame()` from `src/utils/motion.ts` when syncing visual hits to `beats` metadata.
-
-### Step 4 - Preview & Fast Verification
-- **Remotion Studio** runs strictly on port **`3018`** (registered in `~/dev/PORTS.md`):
-  ```bash
-  npm run studio
-  ```
-- Before claiming any composition works, run:
-  ```bash
-  npm run typecheck && npm run build && npm run render:still
-  ```
-- Inspect slow frames if needed with `npx remotion log=verbose render MainVertical out/video.mp4`.
-
-### Step 5 - Final Render & Social Mastering
-```bash
-npm run render
-npm run master -- out/video.mp4
-# Outputs: out/video_master.mp4
-```
-`scripts/master_export.sh` runs a **2-pass FFmpeg `loudnorm`** (`-14 LUFS`, `-1.0 dBTP`) + `libx264` (`yuv420p`, `Rec.709`, `+faststart`, AAC `192k` `48 kHz`) so TikTok, Instagram Reels, and YouTube Shorts do not crush audio or wash out colors.
-
----
-
-## 4. Companion Skills Routing
-
-Use the right installed skill for specialized sub-tasks:
-- **`remotion-best-practices`**: Detailed Remotion v4 patterns (`<TransitionSeries>`, `@remotion/captions`, `@remotion/google-fonts`, `@remotion/media`, `@remotion/sfx`).
-- **`reanimate`**: Reverse-engineering an animation frame-by-frame from `inspirations/*.mp4|gif` or a live URL (uses `bun`).
-- **`video-shotcraft`**: 2.5D product promo shot recipe cards and Freesound SFX sourcing.
-- **`hyperframes`**: HTML/GSAP-to-video compositions (only when explicitly requested instead of Remotion).
-
----
-
-## 5. Hardware & Environment Constraints (Ubuntu Laptop)
-
-- **7.4 GiB RAM**: `remotion.config.ts` locks `Config.setConcurrency(2)` and `jpeg` + `yuv420p` to prevent OOM/swap thrashing. Pass `--concurrency=1` for heavy Shiki/blur/3D scenes.
-- **Webpack Cache**: Keep `Config.setCachingEnabled(false)` in `remotion.config.ts` to prevent `WasmHash` crashes on Linux.
-- **Disk Space**: Root partition `/` has limited free space (~5 GiB); delete intermediate files in `out/` when finished and do not run full `pnpm install` inside `tools/hyperframes`.
-- **Runtimes Available**: Node `v22.23.3`, Bun `1.4.5` (`~/.bun/bin/bun`), `ffmpeg`/`ffprobe` `6.1.1`, `yt-dlp`, `jq`, and Remotion `4.0.548` with Chrome Headless Shell pre-installed.
+## 5. Contraintes machine (8 Go de RAM)
+`REMOTION_CONCURRENCY=2` (ou 1 pour les scènes lourdes), cache webpack désactivé, ~5 Go de disque : `npm run clean` après les rendus.

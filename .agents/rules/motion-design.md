@@ -1,10 +1,14 @@
 # Règles Agentiques - Motion Studio
 
-1. **Canvas 9:16 60 fps** : Toutes les compositions Remotion doivent cibler `1080x1920` à `60 fps` avec le contenu clé dans la safe zone `900x1500` centrée.
-2. **Physique Déterministe** : Utiliser exclusivement `spring()`, `interpolate()`, `@remotion/transitions` (`<TransitionSeries>`), et `@remotion/noise` pilotés par `useCurrentFrame()`. Ne jamais utiliser de transitions CSS (`transition-*`), d'animations CSS (`animate-*`) ou de timers JS.
-3. **Zéro Émoji Unicode** : Ne jamais utiliser d'émoji Unicode natif dans `src/`. Utiliser uniquement `lucide-react`, `@remotion/shapes`, `@remotion/paths`, ou du SVG.
-4. **Palette Dark Mode & Fonts** : Respecter le fond `#0D1117`, surface `#161B22` et les accents néon définis dans `src/styles/index.css`. Charger les polices via `@remotion/google-fonts` (`loadFont()`).
-5. **Composants & SFX Réutilisables** : Réutiliser `src/components/MockWorkspace.tsx`, `src/components/KineticCaptions.tsx` (`@remotion/captions`) et les effets sonores CC0 de `@remotion/sfx`.
-6. **Environnement Python Isolé** : Toujours exécuter les scripts audio via `scripts/.venv/bin/python` (ou `npm run align`), jamais via le Python système.
-7. **Mastering & Performance (8 Go RAM)** : Conserver `concurrency=2` (ou `--concurrency=1` si scène lourde) dans `remotion.config.ts`. Toujours passer l'export final dans `npm run master -- out/video.mp4` (`-14 LUFS`, `yuv420p`, `Rec.709`, `+faststart`).
-8. **Port Studio** : Toujours lancer Remotion Studio sur le port `3018` (`npm run studio`).
+Valeurs : **`src/design/tokens.ts`** (ne jamais les recopier). Détails : `MOTION_DESIGN.md`.
+
+1. **30 fps, 1080x1920**, contenu dans `SAFE_ZONE` (880x1280) via `safeZoneStyle`.
+2. **Mouvement déterministe** : `useCurrentFrame()` + `spring()`/`interpolate()`/`@remotion/noise`/`random("seed")`. Jamais de CSS animé ni de timer.
+3. **Zéro emoji** dans `src/` (`lucide-react` / SVG).
+4. **Couleurs et tailles = tokens** (`COLORS`, `TYPE`, `SPRING`, `EASE`). Pas de hex de la charte en dur.
+5. **Polices** : uniquement celles de `src/design/fonts.ts` (auto-hébergées).
+6. **Python** : `scripts/.venv/bin/python` (ou `npm run align`), jamais le Python système.
+7. **Rendu** : ne pas toucher à la config d'encodage ; `npm run master` après `npm run render`.
+8. **Studio** : port `3018`.
+9. **Definition of done** : `npm run verify` vert + planche `npm run qa:stills -- <Composition>` jointe au rapport.
+10. **TDD** : écrire le test (vitest/pytest) d'abord pour toute logique pure ; commits avec un titre clair ; `git diff` relu avant acceptation.
