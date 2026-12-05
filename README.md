@@ -1,4 +1,4 @@
-# Motion Studio — Programmatic 9:16 60 FPS Video Pipeline (Remotion)
+# Motion Studio | Programmatic 9:16 60 FPS Video Pipeline (Remotion)
 
 ![Remotion](https://img.shields.io/badge/Remotion-60_FPS_Vertical-0B84F3?style=flat-square)
 ![TypeScript](https://img.shields.io/badge/TypeScript-React-3178C6?style=flat-square&logo=typescript&logoColor=white)
@@ -24,7 +24,7 @@ flowchart LR
 
 - **Full Remotion Stack**: `@remotion/transitions`, `@remotion/motion-blur`, `@remotion/captions`, `@remotion/sfx`, `@remotion/shapes`, `@remotion/paths`, `@remotion/noise`, and `@remotion/google-fonts`.
 - **Design System Discipline**: Governed by `MOTION_DESIGN.md` with strict typography, easing curves, and safe-zone rules for vertical social/product video.
-- **Reproducible Renders**: Every frame is pure code — enabling rapid iteration, automated variants, and pixel-accurate exports.
+- **Reproducible Renders**: Every frame is pure code | enabling rapid iteration, automated variants, and pixel-accurate exports.
 
 ---
 
@@ -39,4 +39,4 @@ npm run dev   # Launches Remotion Studio
 
 ## Author
 
-Built by **Yannick Sica** — Full-Stack Engineer & AI-Native Solo Builder (Abidjan, Côte d'Ivoire).
+Built by **Yannick Sica** | Full-Stack Engineer & AI-Native Solo Builder (Abidjan, Côte d'Ivoire).
