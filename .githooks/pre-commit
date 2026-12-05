@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# Secret scan before every commit. Enable once per clone:  git config core.hooksPath .githooks
+if command -v gitleaks >/dev/null 2>&1; then
+  gitleaks protect --staged --redact --no-banner || { echo "gitleaks: secret detected, commit aborted." >&2; exit 1; }
+else
+  echo "warning: gitleaks not installed, secret scan skipped (https://github.com/gitleaks/gitleaks)" >&2
+fi
